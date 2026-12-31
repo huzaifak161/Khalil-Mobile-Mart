@@ -1,0 +1,2710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0077b6" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Khalil Mobile Mart" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230f2c3f'/%3E%3Cpath d='M90 36 L114 78 L90 66 L66 78 Z' fill='%237DD3FC'/%3E%3Ctext x='90' y='114' text-anchor='middle' fill='%23FFFFFF' font-family='sans-serif' font-size='22' font-weight='700'%3EKHALIL%3C/text%3E%3Ctext x='90' y='136' text-anchor='middle' fill='%23BAE6FD' font-family='sans-serif' font-size='11' letter-spacing='1.5'%3EMOBILE MART%3C/text%3E%3C/svg%3E" />
+  <title>Khalil Mobile Mart — Shop Manager</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-start: #e8f4fd;
+      --bg-end: #f4f9fd;
+      --bg-card: #FFFFFF;
+      --brand-blue: #0077b6;
+      --brand-blue-alt: #0284c7;
+      --brand-navy: #0f2c3f;
+      --accent-green: #059669;
+      --accent-green-bright: #10b981;
+      --accent-amber: #d97706;
+      --accent-amber-bright: #f59e0b;
+      --accent-red: #dc2626;
+      --text-primary: #0f172a;
+      --text-secondary: #64748b;
+      --border-soft: #e2e8f0;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+      background: linear-gradient(180deg, var(--bg-start) 0%, var(--bg-end) 100%);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .mart-card {
+      background: var(--bg-card);
+      border-radius: 16px;
+      box-shadow: 0 8px 24px -6px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(0, 119, 182, 0.05);
+      border: 1px solid rgba(226, 232, 240, 0.8);
+    }
+
+    .mart-shadow-btn {
+      box-shadow: 0 8px 18px -4px rgba(0, 119, 182, 0.36);
+    }
+
+    .mart-shadow-green {
+      box-shadow: 0 6px 14px -3px rgba(16, 185, 129, 0.34);
+    }
+
+    .mart-shadow-amber {
+      box-shadow: 0 6px 14px -3px rgba(245, 158, 11, 0.32);
+    }
+
+    .safe-top-pad {
+      padding-top: calc(10px + var(--safe-top));
+    }
+
+    .safe-bottom-pad {
+      padding-bottom: calc(88px + var(--safe-bottom));
+    }
+
+    .bottom-nav-safe {
+      padding-bottom: calc(6px + var(--safe-bottom));
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .screen-fade {
+      animation: fadeSlideIn 0.2s ease-out;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#0077b6]/15">
+
+  <!-- Toast Banner -->
+  <div id="toastBanner" class="fixed top-4 left-1/2 -translate-x-1/2 z-[100] pointer-events-none opacity-0 transition-all duration-200 -translate-y-2" style="margin-top: var(--safe-top);">
+    <div id="toastText" class="bg-[#0f172a] text-white text-[13px] font-medium px-4 py-2.5 rounded-full shadow-lg max-w-[90vw] text-center"></div>
+  </div>
+
+  <!-- LOGIN SCREEN -->
+  <div id="loginScreen" class="min-h-screen w-full flex items-center justify-center px-5 py-8" style="padding-top: calc(24px + var(--safe-top)); padding-bottom: calc(24px + var(--safe-bottom));">
+    <div class="w-full max-w-[390px] mart-card px-7 py-8 screen-fade">
+      <!-- Logo Mark -->
+      <div class="flex justify-center mb-5">
+        <div class="w-[82px] h-[82px] rounded-[22px] bg-[#0f2c3f] flex flex-col items-center justify-center shadow-[0_12px_24px_-6px_rgba(15,44,63,0.45)] px-2">
+          <svg class="w-9 h-7 text-[#7DD3FC] mb-0.5" viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path d="M32 4L44 26L32 20L20 26L32 4Z" fill="rgba(125,211,252,0.22)"/>
+            <path d="M8 28L20 22M56 28L44 22" stroke-linecap="round"/>
+          </svg>
+          <span class="text-[9.5px] font-extrabold tracking-[0.12em] text-white leading-none">KHALIL</span>
+          <span class="text-[6.2px] font-semibold tracking-[0.14em] text-[#BAE6FD] leading-tight mt-0.5">MOBILE MART</span>
+        </div>
+      </div>
+
+      <h1 class="text-[24px] font-extrabold text-center text-[#0f172a] tracking-tight">Khalil Mobile Mart</h1>
+      <p class="text-[13px] text-[#64748b] text-center mt-1 mb-6">Sign in to manage inventory, sales &amp; cash flow</p>
+
+      <form id="loginForm" class="space-y-4">
+        <div>
+          <label for="loginUsername" class="block text-[12.5px] font-semibold text-[#1e293b] mb-1.5">
+            Username <span class="text-[#dc2626]">*</span>
+          </label>
+          <div class="relative flex items-center">
+            <span class="absolute left-3.5 text-[#94a3b8]">
+              <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+              </svg>
+            </span>
+            <input id="loginUsername" type="text" value="admin" required
+              class="w-full pl-11 pr-4 py-3 rounded-[13px] border border-[#cbd5e1] bg-white text-[14.5px] font-medium text-[#0f172a] focus:outline-none focus:border-[#0077b6] focus:ring-2 focus:ring-[#0077b6]/15 transition" />
+          </div>
+        </div>
+
+        <div>
+          <label for="loginPassword" class="block text-[12.5px] font-semibold text-[#1e293b] mb-1.5">
+            Password <span class="text-[#dc2626]">*</span>
+          </label>
+          <div class="relative flex items-center">
+            <span class="absolute left-3.5 text-[#94a3b8]">
+              <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+              </svg>
+            </span>
+            <input id="loginPassword" type="password" value="" placeholder="Enter password" autocomplete="off" required
+              class="w-full pl-11 pr-11 py-3 rounded-[13px] border border-[#cbd5e1] bg-white text-[14.5px] text-[#0f172a] placeholder:text-[#94a3b8] focus:outline-none focus:border-[#0077b6] focus:ring-2 focus:ring-[#0077b6]/15 transition" />
+            <button type="button" id="togglePasswordBtn" aria-label="Toggle password visibility"
+              class="absolute right-3 text-[#64748b] hover:text-[#0f172a] p-1">
+              <svg id="eyeIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full mt-2 bg-[#0077b6] hover:bg-[#0284c7] active:scale-[0.99] text-white font-semibold text-[15px] py-3.5 rounded-[13px] mart-shadow-btn flex items-center justify-center gap-2.5 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/>
+          </svg>
+          Sign In to Dashboard
+        </button>
+
+        <button type="button" id="biometricLoginBtn" onclick="triggerBiometricLogin()"
+          class="w-full bg-[#f1f6fa] hover:bg-[#e0f2fe] text-[#0077b6] border border-[#bae6fd] font-semibold text-[13.5px] py-2.5 rounded-[13px] flex items-center justify-center gap-2 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+          </svg>
+          <span id="biometricLoginLabel">Unlock with Face ID</span>
+        </button>
+      </form>
+
+      <p class="text-[11.5px] text-[#64748b] text-center mt-6">Shop Manager &bull; Offline SQLite</p>
+    </div>
+  </div>
+
+  <!-- MAIN APP SHELL -->
+  <div id="mainShell" class="hidden min-h-screen w-full flex flex-col">
+    <!-- Top Header Bar -->
+    <header class="sticky top-0 z-30 bg-[#f7fbff]/95 backdrop-blur-md border-b border-[#e2e8f0]/80 safe-top-pad px-4 pb-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <button id="openDrawerBtn" type="button" aria-label="Open menu" class="p-1.5 -ml-1.5 rounded-xl text-[#1e293b] hover:bg-[#e2e8f0]/60 transition">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+        <h2 id="headerTitle" class="text-[18px] font-bold text-[#0f172a] tracking-tight">Dashboard</h2>
+      </div>
+
+      <div class="flex items-center gap-1.5">
+        <button type="button" onclick="navigate('cash')" aria-label="Cash settings" class="p-2 rounded-xl text-[#0077b6] hover:bg-[#e0f2fe] transition">
+          <svg class="w-[22px] h-[22px]" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
+          </svg>
+        </button>
+        <button type="button" onclick="openAddProductModal()" aria-label="Add product" class="p-2 rounded-xl text-[#0077b6] hover:bg-[#e0f2fe] transition">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Month & Monthly/Overall Scope Strip (All Tabs) -->
+    <div id="scopeStrip" class="px-4 pt-2.5 pb-1 flex items-center justify-between gap-2 max-w-[520px] w-full mx-auto">
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <select id="activeMonthSelect" onchange="changeActiveMonth(this.value)"
+          class="bg-white border border-[#cbd5e1] rounded-full px-3 py-1 text-[11.5px] font-bold text-[#0f172a] outline-none">
+        </select>
+        <button type="button" id="scopeToggleBtn" onclick="toggleFigureScope()"
+          class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#e0f2fe] text-[#0077b6] border border-[#bae6fd] whitespace-nowrap">
+          Monthly Figures
+        </button>
+      </div>
+      <button type="button" onclick="openMonthlyClosingModal()"
+        class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#0077b6] text-white whitespace-nowrap shrink-0">
+        Close Month
+      </button>
+    </div>
+
+    <!-- Scrollable Screen Container -->
+    <main id="screenContainer" class="flex-1 px-4 pt-2 safe-bottom-pad max-w-[520px] w-full mx-auto"></main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="fixed bottom-0 inset-x-0 z-30 bg-white/98 backdrop-blur-md border-t border-[#e2e8f0] bottom-nav-safe">
+      <div class="max-w-[520px] mx-auto grid grid-cols-5 px-1 pt-1.5">
+        <button type="button" data-nav="dashboard" class="nav-item flex flex-col items-center py-1 rounded-xl text-[#0077b6] relative">
+          <svg class="w-[22px] h-[22px]" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M3 3h8v8H3V3zm10 0h8v8h-8V3zM3 13h8v8H3v-8zm10 0h8v8h-8v-8z"/>
+          </svg>
+          <span class="text-[10.5px] font-semibold mt-0.5">Dashboard</span>
+        </button>
+
+        <button type="button" data-nav="products" class="nav-item flex flex-col items-center py-1 rounded-xl text-[#64748b] relative">
+          <div class="relative">
+            <svg class="w-[22px] h-[22px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="6" y="2.5" width="12" height="19" rx="2.5"/>
+              <path stroke-linecap="round" d="M10 18.5h4"/>
+            </svg>
+            <span id="badgeProducts" class="absolute -top-1.5 -right-2.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#dc2626] text-white text-[10px] font-bold flex items-center justify-center">0</span>
+          </div>
+          <span class="text-[10.5px] font-medium mt-0.5">Products</span>
+        </button>
+
+        <button type="button" data-nav="sales" class="nav-item flex flex-col items-center py-1 rounded-xl text-[#64748b] relative">
+          <div class="relative">
+            <svg class="w-[22px] h-[22px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="4" y="3" width="16" height="18" rx="2"/>
+              <path stroke-linecap="round" d="M8 7h8M8 11h2m4 0h2M8 15h2m4 0h2"/>
+            </svg>
+            <span id="badgeSales" class="absolute -top-1.5 -right-2.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#dc2626] text-white text-[10px] font-bold flex items-center justify-center">0</span>
+          </div>
+          <span class="text-[10.5px] font-medium mt-0.5">Sales</span>
+        </button>
+
+        <button type="button" data-nav="pending" class="nav-item flex flex-col items-center py-1 rounded-xl text-[#64748b] relative">
+          <div class="relative">
+            <svg class="w-[22px] h-[22px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+            </svg>
+            <span id="badgePending" class="absolute -top-1.5 -right-2.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#dc2626] text-white text-[10px] font-bold flex items-center justify-center">0</span>
+          </div>
+          <span class="text-[10.5px] font-medium mt-0.5">Pending</span>
+        </button>
+
+        <button type="button" data-nav="expenses" class="nav-item flex flex-col items-center py-1 rounded-xl text-[#64748b] relative">
+          <div class="relative">
+            <svg class="w-[22px] h-[22px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+            </svg>
+            <span id="badgeExpenses" class="absolute -top-1.5 -right-2.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#dc2626] text-white text-[10px] font-bold flex items-center justify-center">0</span>
+          </div>
+          <span class="text-[10.5px] font-medium mt-0.5">Expenses</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- SLIDE-OUT NAVIGATION DRAWER -->
+  <div id="drawerBackdrop" class="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-[1px] hidden transition-opacity">
+    <aside id="drawerPanel" class="w-[82%] max-w-[330px] h-full bg-[#f7fbff] flex flex-col justify-between shadow-2xl transform -translate-x-full transition-transform duration-200" style="padding-top: var(--safe-top); padding-bottom: var(--safe-bottom);">
+      <div class="p-4 overflow-y-auto no-scrollbar">
+        <div class="flex items-center gap-3 pb-4 border-b border-[#e2e8f0]">
+          <div class="w-12 h-12 rounded-[14px] bg-[#0f2c3f] flex flex-col items-center justify-center shrink-0">
+            <svg class="w-6 h-4 text-[#7DD3FC]" viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="2.6">
+              <path d="M32 4L44 26L32 20L20 26L32 4Z" fill="rgba(125,211,252,0.22)"/>
+            </svg>
+            <span class="text-[7px] font-bold text-white tracking-wider">KHALIL</span>
+          </div>
+          <div>
+            <div class="text-[16px] font-extrabold text-[#0f172a] leading-tight">Khalil Mobile Mart</div>
+            <div class="text-[12.5px] text-[#64748b]">Store Management</div>
+          </div>
+        </div>
+        <div id="drawerMenu" class="mt-3 space-y-1"></div>
+      </div>
+
+      <div class="p-3 border-t border-[#e2e8f0] bg-[#f7fbff]">
+        <div class="bg-white rounded-[16px] p-3 border border-[#e2e8f0] flex items-center justify-between shadow-sm">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-[#e0f2fe] text-[#0077b6] flex items-center justify-center">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 12a5 5 0 100-10 5 5 0 000 10zm-7 9a7 7 0 0114 0H5z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="text-[13px] font-bold text-[#0f172a] leading-tight">Shop Admin</div>
+              <div id="drawerUsername" class="text-[11.5px] text-[#64748b]">admin</div>
+            </div>
+          </div>
+          <button type="button" onclick="logout()" class="p-2 text-[#dc2626] hover:bg-[#fee2e2] rounded-lg transition" aria-label="Sign out">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- MODAL BACKDROP -->
+  <div id="modalBackdrop" class="fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-[1px] hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div id="modalCard" class="bg-white w-full sm:max-w-[460px] rounded-t-[24px] sm:rounded-[24px] max-h-[90vh] flex flex-col shadow-2xl overflow-hidden screen-fade">
+      <div class="px-5 py-4 border-b border-[#e2e8f0] flex items-center justify-between">
+        <h3 id="modalTitle" class="text-[17px] font-bold text-[#0f172a]">Action</h3>
+        <button type="button" onclick="closeModal()" class="p-1.5 rounded-lg text-[#64748b] hover:bg-[#f1f5f9]">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div id="modalBody" class="p-5 overflow-y-auto space-y-3.5"></div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'khalil_mobile_mart_v4_state';
+
+    const DEFAULT_STATE = {
+      auth: {
+        username: 'admin',
+        password: 'tecnoadmin123',
+        biometricEnabled: false,
+        biometricMethod: 'faceid',
+        biometricCredId: '',
+      },
+      biometricEnabled: false,
+      biometricCredId: '',
+      activeMonth: '2026-12',
+      selectedMonth: '2026-12',
+      figureScope: 'monthly',
+      closedMonths: ['2026-11'],
+      cash: 291086,
+      stockValue: 308500,
+      grossProfit: 319499,
+      totalExpenses: 150115,
+      revenue: 482000,
+      costOfSold: 162501,
+      invested: 804701,
+      soldCountBase: 9,
+      inStockCountBase: 14,
+      totalDbProducts: 33,
+      lastAutoBackup: '30 Dec 2026, 12:30 PM',
+      cashLogs: [
+        { id: 'c1', type: 'deposit', amount: 150000, note: 'Opening shop capital', date: '2026-12-01' },
+        { id: 'c2', type: 'withdraw', amount: 25000, note: 'Personal cash withdrawal', date: '2026-12-18' },
+      ],
+      qarazDia: [
+        { id: 'qd1', person: 'Bilal Electronics', phone: '0300-5511223', total: 45000, paid: 15000, date: '2026-12-10', note: 'Wholesale credit given' },
+        { id: 'qd2', person: 'Tariq Mehmood', phone: '0321-8899776', total: 20000, paid: 0, date: '2026-12-22', note: 'Repair & phone loan' },
+      ],
+      qarazLia: [
+        { id: 'ql1', person: 'City Distributors', phone: '0301-4422110', total: 75000, paid: 25000, date: '2026-12-05', note: 'Stock loan taken' },
+      ],
+      products: [
+        { id: 'p1', model: 'Vivo y17s', brand: 'Vivo', imei: '', purchase: 22000, expected: 23000, pta: true, status: 'available', month: '2026-12' },
+        { id: 'p2', model: 'Infinix smart 5', brand: 'Infinix', imei: '5146', purchase: 15000, expected: 17000, pta: true, status: 'available', month: '2026-12' },
+        { id: 'p3', model: 'Vivo Y17s', brand: 'Vivo', imei: '8670380', purchase: 29500, expected: 31000, pta: true, status: 'available', month: '2026-12' },
+        { id: 'p4', model: 'Tecno Spark Go 2', brand: 'Tecno', imei: '2918261', purchase: 27000, expected: 29000, pta: true, status: 'available', month: '2026-12' },
+        { id: 'p5', model: 'Tecno Spark 30c', brand: 'Tecno', imei: '4419021', purchase: 30500, expected: 32500, pta: true, status: 'available', month: '2026-12' },
+        { id: 'p6', model: 'Redmi A3', brand: 'Redmi', imei: '', purchase: 19000, expected: 21000, pta: true, status: 'available', month: '2026-12' },
+        { id: 'p7', model: 'Itel A70', brand: 'Itel', imei: '', purchase: 20000, expected: 22000, pta: true, status: 'available', month: '2026-12' },
+        { id: 'p8', model: 'Realme C51', brand: 'Realme', imei: '', purchase: 21000, expected: 23000, pta: true, status: 'available', month: '2026-12' },
+        { id: 'p9', model: 'Galaxy A05', brand: 'Samsung', imei: '', purchase: 22000, expected: 24000, pta: true, status: 'available', month: '2026-12' },
+        { id: 'p10', model: 'Oppo A18', brand: 'Oppo', imei: '', purchase: 23000, expected: 25000, pta: true, status: 'available', month: '2026-12' },
+        { id: 'p11', model: 'Infinix Hot 40i', brand: 'Infinix', imei: '', purchase: 24000, expected: 26000, pta: true, status: 'available', month: '2026-12' },
+        { id: 'p12', model: 'Vivo Y03', brand: 'Vivo', imei: '', purchase: 25000, expected: 27000, pta: true, status: 'available', month: '2026-12' },
+        { id: 'p13', model: 'Tecno Pop 8', brand: 'Tecno', imei: '', purchase: 15500, expected: 17500, pta: true, status: 'available', month: '2026-12' },
+        { id: 'p14', model: 'Poco C65', brand: 'Poco', imei: '', purchase: 15000, expected: 17000, pta: true, status: 'available', month: '2026-12' },
+      ],
+      sales: [
+        { id: 's1', model: 'Itel City 200', buyer: 'awais Bhai jia plaza', bought: 29000, soldFor: 30500, profit: 1500, date: '28 Dec 2026', month: '2026-12', returned: false },
+        { id: 's2', model: 'Redmi 12', buyer: 'amir Bhai ppl colony', bought: 26500, soldFor: 26500, profit: 0, date: '28 Dec 2026', month: '2026-12', returned: false },
+        { id: 's3', model: 'Itel A60s', buyer: 'amir Bhai ppl colony', bought: 20000, soldFor: 20500, profit: 500, date: '28 Dec 2026', month: '2026-12', returned: false },
+        { id: 's4', model: 'Tecno Spark 10c', buyer: 'amir Bhai ppl colony', bought: 22000, soldFor: 23000, profit: 1000, date: '28 Dec 2026', month: '2026-12', returned: false },
+        { id: 's5', model: 'Infinix Smart 8 pro', buyer: 'Amir Bhai ppl colony', bought: 24000, soldFor: 25000, profit: 1000, date: '28 Dec 2026', month: '2026-12', returned: false },
+        { id: 's6', model: 'Samsung A04e', buyer: 'Kamran Saddar', bought: 21000, soldFor: 22500, profit: 1500, date: '27 Dec 2026', month: '2026-12', returned: false },
+        { id: 's7', model: 'Oppo A17k', buyer: 'Usman Bazaar', bought: 19500, soldFor: 20500, profit: 1000, date: '26 Dec 2026', month: '2026-12', returned: false },
+        { id: 's8', model: 'Realme C53', buyer: 'Zain Mall Rd', bought: 28000, soldFor: 29500, profit: 1500, date: '25 Dec 2026', month: '2026-12', returned: false },
+        { id: 's9', model: 'Vivo Y16', buyer: 'Hamza Cantt', bought: 25000, soldFor: 26500, profit: 1500, date: '24 Dec 2026', month: '2026-12', returned: false },
+      ],
+      pending: [
+        { id: 'd1', customer: 'Asad barber', customerName: 'Asad barber', phone: '', model: 'itel city 200', agreed: 33000, totalAgreed: 33000, paid: 13500, paidSoFar: 13500, remaining: 19500, month: '2026-12', history: [{ amount: 13500, date: '20 Dec 2026' }] },
+        { id: 'd2', customer: 'Nadeem Ahmad', customerName: 'Nadeem Ahmad', phone: '0300-1234500', model: 'Redmi 13C', agreed: 28000, totalAgreed: 28000, paid: 21500, paidSoFar: 21500, remaining: 6500, month: '2026-12', history: [{ amount: 21500, date: '18 Dec 2026' }] },
+        { id: 'd3', customer: 'Sajid Mehmood', customerName: 'Sajid Mehmood', phone: '0300-1234510', model: 'Vivo Y27', agreed: 29500, totalAgreed: 29500, paid: 23000, paidSoFar: 23000, remaining: 6500, month: '2026-12', history: [{ amount: 23000, date: '18 Dec 2026' }] },
+        { id: 'd4', customer: 'Fahad Raza', customerName: 'Fahad Raza', phone: '0300-1234520', model: 'Spark 20', agreed: 31000, totalAgreed: 31000, paid: 24500, paidSoFar: 24500, remaining: 6500, month: '2026-12', history: [{ amount: 24500, date: '18 Dec 2026' }] },
+        { id: 'd5', customer: 'Danish Ali', customerName: 'Danish Ali', phone: '0300-1234530', model: 'Hot 40', agreed: 32500, totalAgreed: 32500, paid: 26000, paidSoFar: 26000, remaining: 6500, month: '2026-12', history: [{ amount: 26000, date: '18 Dec 2026' }] },
+        { id: 'd6', customer: 'Waqas Khan', customerName: 'Waqas Khan', phone: '0300-1234540', model: 'A58', agreed: 34000, totalAgreed: 34000, paid: 27500, paidSoFar: 27500, remaining: 6500, month: '2026-12', history: [{ amount: 27500, date: '18 Dec 2026' }] },
+        { id: 'd7', customer: 'Imran Tariq', customerName: 'Imran Tariq', phone: '0300-1234550', model: 'Note 30', agreed: 35500, totalAgreed: 35500, paid: 29000, paidSoFar: 29000, remaining: 6500, month: '2026-12', history: [{ amount: 29000, date: '18 Dec 2026' }] },
+        { id: 'd8', customer: 'Salman Butt', customerName: 'Salman Butt', phone: '0300-1234560', model: 'Camon 20', agreed: 37000, totalAgreed: 37000, paid: 30500, paidSoFar: 30500, remaining: 6500, month: '2026-12', history: [{ amount: 30500, date: '18 Dec 2026' }] },
+        { id: 'd9', customer: 'Haris Iqbal', customerName: 'Haris Iqbal', phone: '0300-1234570', model: 'Y17s', agreed: 38500, totalAgreed: 38500, paid: 32000, paidSoFar: 32000, remaining: 6500, month: '2026-12', history: [{ amount: 32000, date: '18 Dec 2026' }] },
+        { id: 'd10', customer: 'Adnan Shah', customerName: 'Adnan Shah', phone: '0300-1234580', model: 'A05s', agreed: 40000, totalAgreed: 40000, paid: 27100, paidSoFar: 27100, remaining: 12900, month: '2026-12', history: [{ amount: 27100, date: '18 Dec 2026' }] },
+      ],
+      expenses: [
+        { id: 'e1', title: 'Shop Rent & Electricity Bill', category: 'Utilities', amount: 150115, date: '26 Dec 2026', month: '2026-12' },
+      ],
+      monthlyClosings: [
+        {
+          month: '2026-12',
+          label: 'December 2026',
+          bought: 33,
+          invested: 804701,
+          sold: 9,
+          revenue: 482000,
+          salesProfit: 319499,
+          expenses: 150115,
+          closed: false,
+        },
+        {
+          month: '2026-11',
+          label: 'November 2026',
+          bought: 24,
+          invested: 590000,
+          sold: 14,
+          revenue: 645000,
+          salesProfit: 112000,
+          expenses: 68500,
+          closed: true,
+        },
+      ],
+    };
+
+    const drawerBackdrop = document.getElementById('drawerBackdrop');
+    const drawerPanel = document.getElementById('drawerPanel');
+    const modalBackdrop = document.getElementById('modalBackdrop');
+
+    let state = loadState();
+    let currentScreen = 'dashboard';
+    let productFilter = 'available';
+    let pendingFilter = 'active';
+    let salesQuery = '';
+    let pendingQuery = '';
+    let monthQuery = '';
+
+    function getCurrentYYYYMM() {
+      const d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+    }
+
+    function formatMonthLabel(ym) {
+      if (!ym || !ym.includes('-')) return ym || 'Active Month';
+      const parts = ym.split('-').map(Number);
+      const y = parts[0];
+      const m = parts[1];
+      const names = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+      return (names[(m || 1) - 1] || 'Month') + ' ' + y;
+    }
+
+    function autoRolloverMonth(st) {
+      const realMonth = getCurrentYYYYMM();
+      if (!st.activeMonth) st.activeMonth = realMonth;
+      if (!Array.isArray(st.closedMonths)) st.closedMonths = [];
+      if (!Array.isArray(st.monthlyClosings)) st.monthlyClosings = [];
+
+      if (st.activeMonth < realMonth) {
+        const prev = st.activeMonth;
+        const prevSales = (st.sales || []).filter(s => (s.month || prev) === prev && !s.returned);
+        const prevExp = (st.expenses || []).filter(e => (e.month || prev) === prev);
+        const prevProds = (st.products || []).filter(p => (p.month || prev) === prev);
+
+        const soldCount = prevSales.length;
+        const revenue = prevSales.reduce((a, s) => a + (Number(s.soldFor) || 0), 0);
+        const salesProfit = prevSales.reduce((a, s) => a + (Number(s.profit) || 0), 0);
+        const expensesSum = prevExp.reduce((a, e) => a + (Number(e.amount) || 0), 0);
+        const boughtCount = prevProds.length;
+        const investedSum = prevProds.reduce((a, p) => a + (Number(p.purchase) || 0), 0);
+
+        const existing = st.monthlyClosings.find(m => m.month === prev);
+        if (existing) {
+          existing.closed = true;
+          if (soldCount > 0 || existing.sold === 0) {
+            existing.sold = soldCount;
+            existing.revenue = revenue;
+            existing.salesProfit = salesProfit;
+          }
+          if (expensesSum > 0 || existing.expenses === 0) existing.expenses = expensesSum;
+          if (boughtCount > 0 || existing.bought === 0) {
+            existing.bought = boughtCount;
+            existing.invested = investedSum;
+          }
+        } else {
+          st.monthlyClosings.unshift({
+            month: prev,
+            label: formatMonthLabel(prev),
+            bought: boughtCount,
+            invested: investedSum,
+            sold: soldCount,
+            revenue,
+            salesProfit,
+            expenses: expensesSum,
+            closed: true,
+          });
+        }
+        if (!st.closedMonths.includes(prev)) st.closedMonths.push(prev);
+
+        if (!st.monthlyClosings.some(m => m.month === realMonth)) {
+          st.monthlyClosings.unshift({
+            month: realMonth,
+            label: formatMonthLabel(realMonth),
+            bought: 0,
+            invested: 0,
+            sold: 0,
+            revenue: 0,
+            salesProfit: 0,
+            expenses: 0,
+            closed: false,
+          });
+        }
+        st.activeMonth = realMonth;
+        st.selectedMonth = realMonth;
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(st)); } catch (e) {}
+      }
+      if (!st.selectedMonth) st.selectedMonth = st.activeMonth;
+      return st;
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return autoRolloverMonth(JSON.parse(JSON.stringify(DEFAULT_STATE)));
+        const parsed = JSON.parse(raw);
+        const merged = {
+          ...DEFAULT_STATE,
+          ...parsed,
+          auth: { ...DEFAULT_STATE.auth, ...(parsed.auth || {}) },
+        };
+        merged.stockValue = (merged.products || [])
+          .filter(p => !p.status || p.status === 'available')
+          .reduce((sum, p) => sum + (Number(p.purchase) || 0), 0);
+        return autoRolloverMonth(merged);
+      } catch (e) {
+        return autoRolloverMonth(JSON.parse(JSON.stringify(DEFAULT_STATE)));
+      }
+    }
+
+    function getAvailableStockCost() {
+      return (state.products || [])
+        .filter(p => !p.status || p.status === 'available')
+        .reduce((sum, p) => sum + (Number(p.purchase) || 0), 0);
+    }
+
+    function saveState() {
+      try {
+        state.stockValue = getAvailableStockCost();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.error('Failed to save state:', e);
+      }
+    }
+
+    function fmtRs(n) {
+      const num = Math.round(Number(n) || 0);
+      return 'Rs. ' + num.toLocaleString('en-US');
+    }
+
+    function esc(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toastBanner');
+      const txt = document.getElementById('toastText');
+      if (!el || !txt) return;
+      txt.textContent = msg;
+      el.classList.remove('opacity-0', '-translate-y-2');
+      el.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => {
+        el.classList.remove('opacity-100', 'translate-y-0');
+        el.classList.add('opacity-0', '-translate-y-2');
+      }, 2600);
+    }
+
+    function getMetrics() {
+      const activeSales = (state.sales || []).filter(s => !s.returned);
+      const pendingDues = (state.pending || []).reduce((acc, d) => {
+        const agreed = Number(d.totalAgreed ?? d.agreed ?? 0);
+        const paid = Number(d.paidSoFar ?? d.paid ?? 0);
+        return acc + Math.max(0, agreed - paid);
+      }, 0);
+      const pendingCount = (state.pending || []).filter(d => {
+        const agreed = Number(d.totalAgreed ?? d.agreed ?? 0);
+        const paid = Number(d.paidSoFar ?? d.paid ?? 0);
+        return agreed > paid;
+      }).length;
+      const advanceReceived = (state.pending || []).reduce((acc, d) => acc + Number(d.paidSoFar ?? d.paid ?? 0), 0);
+      const availableStock = getAvailableStockCost();
+      state.stockValue = availableStock;
+      const netWorth = (Number(state.cash) || 0) + availableStock + pendingDues;
+      const totalExpenses = (state.expenses || []).reduce((acc, e) => acc + (Number(e.amount) || 0), 0);
+      const availableProducts = (state.products || []).filter(p => !p.status || p.status === 'available');
+      const inStockCount = availableProducts.length;
+      const qarazDiaTotal = (state.qarazDia || []).reduce((acc, q) => acc + Math.max(0, Number(q.total || 0) - Number(q.paid || 0)), 0);
+      const qarazLiaTotal = (state.qarazLia || []).reduce((acc, q) => acc + Math.max(0, Number(q.total || 0) - Number(q.paid || 0)), 0);
+      const monthObj = (state.monthlyClosings || []).find(m => m.month === state.activeMonth) || (state.monthlyClosings || [])[0];
+      const monthlyWithdraw = (state.cashLogs || [])
+        .filter(c => c.type === 'withdraw' && (c.date || '').startsWith(state.activeMonth))
+        .reduce((a, b) => a + (Number(b.amount) || 0), 0);
+      const overallWithdraw = (state.cashLogs || [])
+        .filter(c => c.type === 'withdraw')
+        .reduce((a, b) => a + (Number(b.amount) || 0), 0);
+      const monthlyDeposit = (state.cashLogs || [])
+        .filter(c => c.type === 'deposit' && (c.date || '').startsWith(state.activeMonth))
+        .reduce((a, b) => a + (Number(b.amount) || 0), 0);
+      const overallDeposit = (state.cashLogs || [])
+        .filter(c => c.type === 'deposit')
+        .reduce((a, b) => a + (Number(b.amount) || 0), 0);
+
+      const isMonthly = state.figureScope === 'monthly';
+      const displayProfit = isMonthly && monthObj ? Number(monthObj.salesProfit || 0) : Number(state.grossProfit || 0);
+      const displayExpenses = isMonthly && monthObj ? Number(monthObj.expenses || 0) : totalExpenses;
+      const displayRevenue = isMonthly && monthObj ? Number(monthObj.revenue || 0) : Number(state.revenue || 0);
+      const displaySoldCount = isMonthly && monthObj ? Number(monthObj.sold || 0) : activeSales.length;
+
+      return {
+        grossProfit: Number(state.grossProfit || 0),
+        displayProfit,
+        pendingDues,
+        pendingCount,
+        advanceReceived,
+        netWorth,
+        totalExpenses,
+        displayExpenses,
+        displayRevenue,
+        displaySoldCount,
+        inStockCount,
+        soldCount: activeSales.length,
+        qarazDiaTotal,
+        qarazLiaTotal,
+        monthlyWithdraw,
+        overallWithdraw,
+        monthlyDeposit,
+        overallDeposit,
+        monthObj,
+      };
+    }
+
+    function updateBadges() {
+      const m = getMetrics();
+      document.getElementById('badgeProducts').textContent = m.inStockCount;
+      document.getElementById('badgeSales').textContent = m.soldCount;
+      document.getElementById('badgePending').textContent = m.pendingCount;
+      document.getElementById('badgeExpenses').textContent = (state.expenses || []).length;
+    }
+
+    function syncScopeStrip() {
+      const sel = document.getElementById('activeMonthSelect');
+      if (sel) {
+        sel.innerHTML = (state.monthlyClosings || []).map(c =>
+          `<option value="${esc(c.month)}" ${c.month === state.activeMonth ? 'selected' : ''}>${esc(c.label)} (${c.closed ? 'Closed' : 'Active'})</option>`
+        ).join('');
+      }
+      const btn = document.getElementById('scopeToggleBtn');
+      if (btn) {
+        const isMonthly = state.figureScope === 'monthly';
+        btn.textContent = isMonthly ? 'Monthly Figures' : 'Overall Figures';
+        btn.className = isMonthly
+          ? 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#e0f2fe] text-[#0077b6] border border-[#bae6fd] whitespace-nowrap'
+          : 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#f1f5f9] text-[#334155] border border-[#cbd5e1] whitespace-nowrap';
+      }
+    }
+
+    function changeActiveMonth(ym) {
+      state.activeMonth = ym;
+      state.selectedMonth = ym;
+      saveState();
+      navigate(currentScreen);
+      showToast(`Viewing ${formatMonthLabel(ym)}`);
+    }
+
+    function toggleFigureScope() {
+      state.figureScope = state.figureScope === 'monthly' ? 'overall' : 'monthly';
+      saveState();
+      navigate(currentScreen);
+      showToast(`Showing ${state.figureScope === 'monthly' ? 'Monthly' : 'Overall'} figures`);
+    }
+
+    // AUTH & REAL WEBAUTHN BIOMETRICS
+    function syncBiometricUI() {
+      const method = (state.auth && state.auth.biometricMethod) || 'faceid';
+      const enabled = !!(state.biometricEnabled || (state.auth && state.auth.biometricEnabled));
+      const hasCred = !!(state.biometricCredId || (state.auth && state.auth.biometricCredId));
+      const btn = document.getElementById('biometricLoginBtn');
+      const label = document.getElementById('biometricLoginLabel');
+      if (btn) btn.classList.toggle('hidden', !enabled);
+      if (label) {
+        const base = method === 'fingerprint' ? 'Unlock with Fingerprint' : 'Unlock with Face ID';
+        label.textContent = hasCred ? base : base + ' (Setup in Settings)';
+      }
+    }
+
+    function uint8ArrayToBase64url(bytes) {
+      let binary = '';
+      for (let i = 0; i < bytes.byteLength; i++) binary += String.fromCharCode(bytes[i]);
+      return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    function base64urlToUint8Array(base64url) {
+      const padding = '='.repeat((4 - (base64url.length % 4)) % 4);
+      const base64 = (base64url + padding).replace(/-/g, '+').replace(/_/g, '/');
+      const rawData = atob(base64);
+      const output = new Uint8Array(rawData.length);
+      for (let i = 0; i < rawData.length; i++) output[i] = rawData.charCodeAt(i);
+      return output;
+    }
+
+    async function isRealBiometricAvailable() {
+      if (!window.PublicKeyCredential || !navigator.credentials) return false;
+      if (typeof PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable !== 'function') return false;
+      try {
+        return await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable();
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function toggleBiometricRegistration(checkbox) {
+      if (!checkbox.checked) {
+        state.biometricEnabled = false;
+        state.biometricCredId = '';
+        if (state.auth) {
+          state.auth.biometricEnabled = false;
+          state.auth.biometricCredId = '';
+        }
+        saveState();
+        syncBiometricUI();
+        showToast('Biometric Login disabled');
+        return;
+      }
+
+      const available = await isRealBiometricAvailable();
+      if (!available || !window.isSecureContext) {
+        checkbox.checked = false;
+        showToast('Open live HTTPS GitHub Pages URL in Safari/Chrome to enable real Face ID / Fingerprint');
+        return;
+      }
+
+      try {
+        const challenge = new Uint8Array(32);
+        crypto.getRandomValues(challenge);
+        const userId = new Uint8Array(16);
+        crypto.getRandomValues(userId);
+        const username = (state.auth && state.auth.username) || 'admin';
+
+        const credential = await navigator.credentials.create({
+          publicKey: {
+            challenge,
+            rp: { name: 'Khalil Mobile Mart' },
+            user: { id: userId, name: username, displayName: username },
+            pubKeyCredParams: [
+              { alg: -7, type: 'public-key' },
+              { alg: -257, type: 'public-key' },
+            ],
+            authenticatorSelection: {
+              authenticatorAttachment: 'platform',
+              userVerification: 'required',
+            },
+            timeout: 60000,
+          },
+        });
+
+        if (!credential || !credential.rawId) {
+          checkbox.checked = false;
+          showToast('Biometric setup cancelled');
+          return;
+        }
+
+        const credId = uint8ArrayToBase64url(new Uint8Array(credential.rawId));
+        state.biometricCredId = credId;
+        state.biometricEnabled = true;
+        if (state.auth) {
+          state.auth.biometricCredId = credId;
+          state.auth.biometricEnabled = true;
+        }
+        saveState();
+        syncBiometricUI();
+        showToast('Real Face ID / Fingerprint enabled!');
+      } catch (err) {
+        checkbox.checked = false;
+        showToast('Biometric setup unavailable here. Use live HTTPS URL in Safari/Chrome.');
+      }
+    }
+
+    async function triggerBiometricLogin() {
+      const credId = state.biometricCredId || (state.auth && state.auth.biometricCredId);
+      if (!credId) {
+        showToast('Enable Face ID / Fingerprint in Backup & Security first');
+        return;
+      }
+
+      const available = await isRealBiometricAvailable();
+      if (!available || !window.isSecureContext) {
+        showToast('Real Face ID / Fingerprint requires live HTTPS URL in Safari or Chrome');
+        return;
+      }
+
+      try {
+        const challenge = new Uint8Array(32);
+        crypto.getRandomValues(challenge);
+        const assertion = await navigator.credentials.get({
+          publicKey: {
+            challenge,
+            allowCredentials: [
+              { id: base64urlToUint8Array(credId), type: 'public-key' },
+            ],
+            userVerification: 'required',
+            timeout: 60000,
+          },
+        });
+        if (!assertion) {
+          showToast('Biometric verification cancelled');
+          return;
+        }
+        showToast('Biometric verified');
+        enterApp();
+      } catch (err) {
+        showToast('Biometric check failed or cancelled. Please use password.');
+      }
+    }
+
+    function enterApp() {
+      document.getElementById('loginScreen').classList.add('hidden');
+      document.getElementById('mainShell').classList.remove('hidden');
+      updateBadges();
+      navigate('dashboard');
+    }
+
+    function logout() {
+      closeDrawer();
+      syncBiometricUI();
+      document.getElementById('loginUsername').value = (state.auth && state.auth.username) || 'admin';
+      document.getElementById('loginPassword').value = '';
+      document.getElementById('mainShell').classList.add('hidden');
+      document.getElementById('loginScreen').classList.remove('hidden');
+    }
+
+    document.getElementById('togglePasswordBtn').addEventListener('click', () => {
+      const pw = document.getElementById('loginPassword');
+      pw.type = pw.type === 'password' ? 'text' : 'password';
+    });
+
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const u = document.getElementById('loginUsername').value.trim();
+      const p = document.getElementById('loginPassword').value;
+      const expectedUser = (state.auth && state.auth.username) || 'admin';
+      const expectedPass = (state.auth && state.auth.password) || 'tecnoadmin123';
+      if (u === expectedUser && p === expectedPass) {
+        enterApp();
+      } else {
+        showToast('Invalid username or password');
+      }
+    });
+
+    // DRAWER
+    function openDrawer() {
+      renderDrawer();
+      drawerBackdrop.classList.remove('hidden');
+      requestAnimationFrame(() => drawerPanel.classList.remove('-translate-x-full'));
+    }
+
+    function closeDrawer() {
+      drawerPanel.classList.add('-translate-x-full');
+      setTimeout(() => drawerBackdrop.classList.add('hidden'), 200);
+    }
+
+    document.getElementById('openDrawerBtn').addEventListener('click', openDrawer);
+    drawerBackdrop.addEventListener('click', (e) => {
+      if (e.target === drawerBackdrop) closeDrawer();
+    });
+
+    function renderDrawer() {
+      const m = getMetrics();
+      const drawerUserEl = document.getElementById('drawerUsername');
+      if (drawerUserEl) drawerUserEl.textContent = (state.auth && state.auth.username) || 'admin';
+      const items = [
+        { id: 'dashboard', label: 'Dashboard', count: null, icon: 'grid' },
+        { id: 'products', label: 'Products', count: m.inStockCount, icon: 'phone' },
+        { id: 'sales', label: 'Sales & Profit', count: m.soldCount, icon: 'calc' },
+        { id: 'pending', label: 'Pending Dues', count: m.pendingCount, icon: 'clip' },
+        { id: 'qaraz_dia', label: 'Qaraz Dia (Receivable)', count: (state.qarazDia || []).length, icon: 'arrowUp' },
+        { id: 'qaraz_lia', label: 'Qaraz Lia (Payable)', count: (state.qarazLia || []).length, icon: 'arrowDown' },
+        { id: 'monthly', label: 'Monthly Profit', count: (state.monthlyClosings || []).length, icon: 'cal' },
+        { id: 'expenses', label: 'Shop Expenses', count: (state.expenses || []).length, icon: 'doc' },
+        { id: 'cash', label: 'Settings & Cash', count: null, icon: 'sliders' },
+        { id: 'backup', label: 'Backup & Security', count: null, icon: 'shield' },
+      ];
+
+      document.getElementById('drawerMenu').innerHTML = items.map(it => {
+        const active = currentScreen === it.id;
+        return `
+          <button type="button" onclick="navigate('${it.id}'); closeDrawer();"
+            class="w-full flex items-center justify-between px-4 py-3 rounded-[14px] text-[14.5px] font-semibold transition ${
+              active ? 'bg-[#0077b6] text-white shadow-sm' : 'text-[#334155] hover:bg-[#e2e8f0]/60'
+            }">
+            <span class="flex items-center gap-3.5">
+              ${drawerIcon(it.icon, active ? '#FFFFFF' : '#64748b')}
+              ${esc(it.label)}
+            </span>
+            ${it.count !== null ? `<span class="text-[12px] font-bold px-2 py-0.5 rounded-full ${active ? 'bg-white/20 text-white' : 'bg-[#e2e8f0] text-[#475569]'}">${it.count}</span>` : ''}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function drawerIcon(name, color) {
+      const map = {
+        grid: `<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M3 3h8v8H3V3zm10 0h8v8h-8V3zM3 13h8v8H3v-8zm10 0h8v8h-8v-8z"/></svg>`,
+        phone: `<svg class="w-5 h-5" fill="none" stroke="${color}" stroke-width="2" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 18.5h4"/></svg>`,
+        calc: `<svg class="w-5 h-5" fill="none" stroke="${color}" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h8"/></svg>`,
+        clip: `<svg class="w-5 h-5" fill="none" stroke="${color}" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2"/></svg>`,
+        arrowUp: `<svg class="w-5 h-5" fill="none" stroke="${color}" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7m0 0H8m9 0v9"/></svg>`,
+        arrowDown: `<svg class="w-5 h-5" fill="none" stroke="${color}" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 7L7 17m0 0h9m-9 0V8"/></svg>`,
+        cal: `<svg class="w-5 h-5" fill="none" stroke="${color}" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>`,
+        doc: `<svg class="w-5 h-5" fill="none" stroke="${color}" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586l5.414 5.414V19a2 2 0 01-2 2z"/></svg>`,
+        sliders: `<svg class="w-5 h-5" fill="none" stroke="${color}" stroke-width="2" viewBox="0 0 24 24"><path d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>`,
+        shield: `<svg class="w-5 h-5" fill="none" stroke="${color}" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>`,
+      };
+      return map[name] || '';
+    }
+
+    document.querySelectorAll('.nav-item').forEach(btn => {
+      btn.addEventListener('click', () => navigate(btn.dataset.nav));
+    });
+
+    function navigate(screen) {
+      currentScreen = screen;
+      updateBadges();
+      syncScopeStrip();
+
+      const titles = {
+        dashboard: 'Dashboard',
+        products: 'Products',
+        sales: 'Sales & Profit',
+        pending: 'Pending Dues',
+        qaraz_dia: 'Qaraz Dia',
+        qaraz_lia: 'Qaraz Lia',
+        monthly: 'Monthly Profit',
+        expenses: 'Shop Expenses',
+        cash: 'Settings & Cash',
+        backup: 'Backup & Security',
+      };
+      document.getElementById('headerTitle').textContent = titles[screen] || 'Dashboard';
+
+      const navMap = { dashboard: 'dashboard', products: 'products', sales: 'sales', pending: 'pending', expenses: 'expenses' };
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        const isAct = navMap[screen] === btn.dataset.nav;
+        btn.classList.toggle('text-[#0077b6]', isAct);
+        btn.classList.toggle('text-[#64748b]', !isAct);
+      });
+
+      const container = document.getElementById('screenContainer');
+      switch (screen) {
+        case 'dashboard': container.innerHTML = renderDashboard(); break;
+        case 'products': container.innerHTML = renderProducts(); break;
+        case 'sales': container.innerHTML = renderSales(); break;
+        case 'pending': container.innerHTML = renderPending(); break;
+        case 'qaraz_dia': container.innerHTML = renderQaraz('dia'); break;
+        case 'qaraz_lia': container.innerHTML = renderQaraz('lia'); break;
+        case 'monthly': container.innerHTML = renderMonthly(); break;
+        case 'expenses': container.innerHTML = renderExpenses(); break;
+        case 'cash': container.innerHTML = renderCash(); break;
+        case 'backup': container.innerHTML = renderBackupSecurity(); break;
+        default: container.innerHTML = renderDashboard();
+      }
+    }
+
+    function renderDashboard() {
+      const m = getMetrics();
+      const availableStock = getAvailableStockCost();
+      const liveNetWorth = (Number(state.cash) || 0) + availableStock + m.pendingDues;
+      const scopeLabel = state.figureScope === 'monthly' ? 'Monthly' : 'Overall';
+      const topStock = (state.products || []).filter(p => !p.status || p.status === 'available').slice(0, 5);
+      const recentSales = (state.sales || []).filter(s => !s.returned).slice(0, 5);
+
+      return `
+        <div class="screen-fade space-y-3.5">
+          <div class="flex items-center justify-between pt-0.5">
+            <div>
+              <h1 class="text-[22px] font-extrabold text-[#0f172a] tracking-tight leading-tight">Shop Dashboard</h1>
+              <p class="text-[12.5px] text-[#64748b]">Real-time stock, cash &amp; ${scopeLabel.toLowerCase()} profits</p>
+            </div>
+            <div class="flex items-center gap-1">
+              <button type="button" onclick="navigate('cash')" class="p-2 rounded-xl text-[#0077b6] hover:bg-white/70">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+              </button>
+              <button type="button" onclick="openAddProductModal()" class="p-2 rounded-xl text-[#0077b6] hover:bg-white/70">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="mart-card p-4">
+            <div class="flex items-center justify-between pb-3.5 border-b border-[#f1f5f9]">
+              <div class="flex items-center gap-3.5">
+                <div class="w-12 h-12 rounded-[14px] bg-[#e6f9f2] text-[#059669] flex items-center justify-center">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+                </div>
+                <div>
+                  <div class="text-[12.5px] font-medium text-[#64748b]">Total Available Cash</div>
+                  <div class="text-[24px] font-extrabold text-[#0f172a] tracking-tight leading-tight">${fmtRs(state.cash)}</div>
+                </div>
+              </div>
+              <button type="button" onclick="navigate('cash')" class="p-2 rounded-xl text-[#0077b6] hover:bg-[#e0f2fe]">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+              </button>
+            </div>
+            <div class="pt-3 flex items-center justify-between text-[12.5px]">
+              <span class="text-[#64748b]">Stock: ${fmtRs(availableStock)}</span>
+              <span class="font-bold text-[#0077b6]">Net Worth: ${fmtRs(liveNetWorth)}</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div onclick="navigate('products')" class="mart-card p-4 cursor-pointer active:scale-[0.99] transition">
+              <div class="flex items-start justify-between">
+                <span class="text-[12.5px] font-medium text-[#475569]">In Stock</span>
+                <div class="w-10 h-10 rounded-[12px] bg-[#e0f2fe] text-[#0077b6] flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/></svg>
+                </div>
+              </div>
+              <div class="text-[24px] font-extrabold text-[#0f172a] mt-2">${m.inStockCount}</div>
+              <div class="text-[12px] text-[#64748b] mt-0.5">Available phones</div>
+            </div>
+
+            <div onclick="navigate('products')" class="mart-card p-4 cursor-pointer active:scale-[0.99] transition">
+              <div class="flex items-start justify-between">
+                <span class="text-[12.5px] font-medium text-[#475569]">Inventory Cost</span>
+                <div class="w-10 h-10 rounded-[12px] bg-[#e0f2fe] text-[#0077b6] flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+                </div>
+              </div>
+              <div class="text-[21px] font-extrabold text-[#0f172a] mt-2">${fmtRs(availableStock)}</div>
+              <div class="text-[12px] text-[#64748b] mt-0.5">Available stock only</div>
+            </div>
+
+            <div onclick="navigate('sales')" class="mart-card p-4 cursor-pointer active:scale-[0.99] transition">
+              <div class="flex items-start justify-between">
+                <span class="text-[12.5px] font-medium text-[#475569]">${scopeLabel} Profit</span>
+                <div class="w-10 h-10 rounded-[12px] bg-[#e6f9f2] text-[#059669] flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+                </div>
+              </div>
+              <div class="text-[21px] font-extrabold text-[#0f172a] mt-2">+${fmtRs(m.displayProfit)}</div>
+              <div class="text-[12px] text-[#64748b] mt-0.5">Gross profit</div>
+            </div>
+
+            <div onclick="navigate('expenses')" class="mart-card p-4 cursor-pointer active:scale-[0.99] transition">
+              <div class="flex items-start justify-between">
+                <span class="text-[12.5px] font-medium text-[#475569]">${scopeLabel} Expenses</span>
+                <div class="w-10 h-10 rounded-[12px] bg-[#fee2e2] text-[#dc2626] flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586l5.414 5.414V19a2 2 0 01-2 2z"/></svg>
+                </div>
+              </div>
+              <div class="text-[21px] font-extrabold text-[#0f172a] mt-2">${fmtRs(m.displayExpenses)}</div>
+              <div class="text-[12px] text-[#64748b] mt-0.5">Total spend</div>
+            </div>
+
+            <div onclick="navigate('pending')" class="mart-card p-4 cursor-pointer active:scale-[0.99] transition">
+              <div class="flex items-start justify-between">
+                <span class="text-[12.5px] font-medium text-[#475569]">Pending Dues</span>
+                <div class="w-10 h-10 rounded-[12px] bg-[#fef3c7] text-[#d97706] flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/></svg>
+                </div>
+              </div>
+              <div class="text-[21px] font-extrabold text-[#0f172a] mt-2">${fmtRs(m.pendingDues)}</div>
+              <div class="text-[12px] text-[#64748b] mt-0.5">${m.pendingCount} pending accounts</div>
+            </div>
+
+            <div onclick="navigate('sales')" class="mart-card p-4 cursor-pointer active:scale-[0.99] transition">
+              <div class="flex items-start justify-between">
+                <span class="text-[12.5px] font-medium text-[#475569]">Sold Phones</span>
+                <div class="w-10 h-10 rounded-[12px] bg-[#fef3c7] text-[#d97706] flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                </div>
+              </div>
+              <div class="text-[24px] font-extrabold text-[#0f172a] mt-2">${m.displaySoldCount}</div>
+              <div class="text-[12px] text-[#64748b] mt-0.5">Completed deals</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div onclick="navigate('qaraz_dia')" class="mart-card p-3.5 cursor-pointer">
+              <div class="text-[11.5px] font-semibold text-[#0077b6]">Qaraz Dia (Receivable)</div>
+              <div class="text-[18px] font-extrabold text-[#0f172a] mt-1">${fmtRs(m.qarazDiaTotal)}</div>
+              <div class="text-[11px] text-[#64748b]">${(state.qarazDia || []).length} active records</div>
+            </div>
+            <div onclick="navigate('qaraz_lia')" class="mart-card p-3.5 cursor-pointer">
+              <div class="text-[11.5px] font-semibold text-[#d97706]">Qaraz Lia (Payable)</div>
+              <div class="text-[18px] font-extrabold text-[#0f172a] mt-1">${fmtRs(m.qarazLiaTotal)}</div>
+              <div class="text-[11px] text-[#64748b]">${(state.qarazLia || []).length} active records</div>
+            </div>
+          </div>
+
+          <div class="mart-card p-4">
+            <div class="flex items-center justify-between pb-3 border-b border-[#f1f5f9]">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-[11px] bg-[#e0f2fe] text-[#0077b6] flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+                </div>
+                <span class="text-[15.5px] font-bold text-[#0f172a]">Available Stock</span>
+              </div>
+              <button type="button" onclick="navigate('products')" class="text-[13.5px] font-semibold text-[#0077b6]">&rarr; All</button>
+            </div>
+            <div class="divide-y divide-[#f1f5f9]">
+              ${topStock.length === 0 ? `<div class="py-4 text-center text-[13px] text-[#64748b]">No available stock.</div>` : topStock.map(p => `
+                <div class="py-3 flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-10 h-10 rounded-[11px] bg-[#e0f2fe]/70 text-[#0077b6] flex items-center justify-center shrink-0">
+                      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/></svg>
+                    </div>
+                    <div class="truncate">
+                      <div class="text-[14.5px] font-bold text-[#0f172a] truncate">${esc(p.model)}</div>
+                      <div class="text-[13px] font-semibold text-[#0077b6]">${fmtRs(p.purchase)}</div>
+                    </div>
+                  </div>
+                  <button type="button" onclick="openSellModal('${esc(p.id)}')" class="bg-[#10b981] hover:bg-[#059669] text-white text-[13.5px] font-semibold px-4 py-2 rounded-[11px] mart-shadow-green shrink-0">
+                    Sell
+                  </button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="mart-card p-4">
+            <div class="flex items-center justify-between pb-3 border-b border-[#f1f5f9]">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-[11px] bg-[#e6f9f2] text-[#059669] flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586l5.414 5.414V19a2 2 0 01-2 2z"/></svg>
+                </div>
+                <span class="text-[15.5px] font-bold text-[#0f172a]">Recent Sales</span>
+              </div>
+              <button type="button" onclick="navigate('sales')" class="text-[13.5px] font-semibold text-[#0077b6]">&rarr; All</button>
+            </div>
+            <div class="divide-y divide-[#f1f5f9]">
+              ${recentSales.map(s => `
+                <div class="py-3 flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-10 h-10 rounded-[11px] bg-[#e6f9f2] text-[#059669] flex items-center justify-center shrink-0">
+                      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+                    </div>
+                    <div class="truncate">
+                      <div class="text-[14.5px] font-bold text-[#0f172a] truncate">${esc(s.model)}</div>
+                      <div class="text-[12px] text-[#64748b] truncate">${esc(s.buyer)}</div>
+                    </div>
+                  </div>
+                  <span class="text-[13.5px] font-bold text-[#059669] shrink-0">+${fmtRs(s.profit)}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderProducts() {
+      const all = state.products || [];
+      const avail = all.filter(p => !p.status || p.status === 'available');
+      const pend = all.filter(p => p.status === 'pending');
+      const soldProducts = all.filter(p => p.status === 'sold');
+      const activeSalesCount = (state.sales || []).filter(s => !s.returned).length;
+      const soldCountDisplay = Math.max(soldProducts.length, activeSalesCount);
+      const pendingCount = (state.pending || []).filter(d => {
+        const agreed = Number(d.totalAgreed ?? d.agreed ?? 0);
+        const paid = Number(d.paidSoFar ?? d.paid ?? 0);
+        return agreed > paid;
+      }).length;
+
+      let list = all;
+      if (productFilter === 'available') list = avail;
+      else if (productFilter === 'pending') list = pend;
+      else if (productFilter === 'sold') list = soldProducts;
+
+      return `
+        <div class="screen-fade space-y-3.5">
+          <div class="mart-card p-3 flex items-center gap-2.5">
+            <svg class="w-5 h-5 text-[#94a3b8]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="text" oninput="filterProductsUI(this.value)" placeholder="Search model, brand, IMEI..." class="w-full text-[14px] outline-none bg-transparent" />
+          </div>
+
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+            ${[
+              { id: 'available', label: `Available (${avail.length})` },
+              { id: 'pending', label: `Pending (${Math.max(pend.length, pendingCount)})` },
+              { id: 'sold', label: `Sold (${soldCountDisplay})` },
+              { id: 'all', label: `All (${Math.max(state.totalDbProducts || 0, all.length)})` },
+            ].map(t => `
+              <button type="button" onclick="productFilter='${t.id}'; navigate('products');"
+                class="px-3.5 py-2 rounded-[12px] text-[12.5px] font-semibold whitespace-nowrap transition ${
+                  productFilter === t.id ? 'bg-[#0077b6] text-white shadow-sm' : 'bg-white text-[#334155] border border-[#e2e8f0]'
+                }">${t.label}</button>
+            `).join('')}
+          </div>
+
+          <div id="productList" class="flex flex-col gap-3.5 w-full">
+            ${list.length === 0 ? `<div class="mart-card p-6 text-center text-[13.5px] text-[#64748b]">No products in this tab.</div>` : list.map(p => {
+              const status = p.status || 'available';
+              const statusClass = status === 'available'
+                ? 'bg-[#e6f9f2] text-[#059669]'
+                : status === 'pending'
+                  ? 'bg-[#fef3c7] text-[#d97706]'
+                  : 'bg-[#e0f2fe] text-[#0077b6]';
+              const statusLabel = status === 'available' ? 'In Stock' : status === 'pending' ? 'Pending' : 'Sold';
+              return `
+                <div class="mart-card w-full p-4 flex flex-col gap-3">
+                  <!-- Row 1: Phone icon badge, Model / IMEI, Status pill -->
+                  <div class="flex items-center justify-between gap-2.5 w-full">
+                    <div class="flex items-center gap-3 min-w-0 flex-1">
+                      <div class="w-[42px] h-[42px] rounded-[12px] bg-[#eaf4fc] text-[#0077b6] flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path stroke-linecap="round" d="M10 18.5h4"/></svg>
+                      </div>
+                      <div class="min-w-0 flex-1">
+                        <div class="text-[15px] font-bold text-[#0f172a] leading-snug truncate">${esc(p.model)}</div>
+                        <div class="text-[12px] text-[#64748b] truncate">${p.imei ? 'IMEI: ' + esc(p.imei) : esc(p.brand || 'Mobile')}</div>
+                      </div>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-full text-[11.5px] font-semibold whitespace-nowrap shrink-0 ${statusClass}">${statusLabel}</span>
+                  </div>
+
+                  <!-- Row 2: Purchase price, Expected selling price, PTA pill -->
+                  <div class="flex items-end justify-between gap-3 w-full pt-3 border-t border-[#f1f5f9]">
+                    <div class="flex items-center gap-6">
+                      <div>
+                        <div class="text-[11.5px] text-[#64748b]">Purchase</div>
+                        <div class="text-[14.5px] font-extrabold text-[#0f172a]">${fmtRs(p.purchase)}</div>
+                      </div>
+                      <div>
+                        <div class="text-[11.5px] text-[#64748b]">Expected</div>
+                        <div class="text-[14.5px] font-extrabold text-[#0f172a]">${fmtRs(p.expected)}</div>
+                      </div>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-full text-[11px] font-bold whitespace-nowrap shrink-0 bg-[#e0f2fe] text-[#0077b6]">${p.pta ? 'PTA' : 'Non-PTA'}</span>
+                  </div>
+
+                  <!-- Row 3: Action buttons -->
+                  <div class="flex items-center gap-2 w-full pt-1">
+                    ${status === 'available' ? `
+                      <button type="button" onclick="openSellModal('${esc(p.id)}')" class="flex-1 h-[42px] rounded-[12px] bg-[#10b981] hover:bg-[#059669] text-white text-[14px] font-semibold flex items-center justify-center gap-1.5 mart-shadow-green">
+                        Sell
+                      </button>
+                      <button type="button" onclick="openEditProductModal('${esc(p.id)}')" aria-label="Edit" class="w-[42px] h-[42px] rounded-[12px] border border-[#e2e8f0] bg-white text-[#0077b6] hover:bg-[#e0f2fe] flex items-center justify-center shrink-0">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+                      </button>
+                    ` : status === 'pending' ? `
+                      <button type="button" onclick="navigate('pending')" class="flex-1 h-[42px] rounded-[12px] bg-[#f59e0b] hover:bg-[#d97706] text-white text-[14px] font-semibold flex items-center justify-center mart-shadow-amber">
+                        View Pending Dues
+                      </button>
+                    ` : `
+                      <button type="button" onclick="navigate('sales')" class="flex-1 h-[42px] rounded-[12px] bg-[#eff6ff] text-[#0077b6] border border-[#bfdbfe] text-[13.5px] font-semibold flex items-center justify-center">
+                        View in Sales
+                      </button>
+                    `}
+                    <button type="button" onclick="deleteProduct('${esc(p.id)}')" aria-label="Delete" class="w-[42px] h-[42px] rounded-[12px] border border-[#fee2e2] bg-white text-[#dc2626] hover:bg-[#fee2e2] flex items-center justify-center shrink-0">
+                      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                    </button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function filterProductsUI(q) {
+      const term = (q || '').toLowerCase();
+      document.querySelectorAll('#productList > div').forEach(c => {
+        c.style.display = c.textContent.toLowerCase().includes(term) ? '' : 'none';
+      });
+    }
+
+    function renderSales() {
+      const m = getMetrics();
+      const scopeLabel = state.figureScope === 'monthly' ? 'Monthly' : 'Overall';
+      const filtered = (state.sales || []).filter(s => ((s.model || '') + ' ' + (s.buyer || '')).toLowerCase().includes(salesQuery.toLowerCase()));
+
+      return `
+        <div class="screen-fade space-y-3.5">
+          <div>
+            <h1 class="text-[22px] font-extrabold text-[#0f172a]">Sales &amp; Profit</h1>
+            <p class="text-[12.5px] text-[#64748b]">Purchase origin &amp; customer sales with ${scopeLabel.toLowerCase()} profit calculation</p>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="mart-card p-4"><div class="text-[12.5px] text-[#475569]">${scopeLabel} Profit</div><div class="text-[20px] font-extrabold text-[#0f172a] mt-2">+${fmtRs(m.displayProfit)}</div><div class="text-[11.5px] text-[#64748b]">Revenue - Cost</div></div>
+            <div class="mart-card p-4"><div class="text-[12.5px] text-[#475569]">Revenue</div><div class="text-[20px] font-extrabold text-[#0f172a] mt-2">${fmtRs(m.displayRevenue)}</div><div class="text-[11.5px] text-[#64748b]">Total received</div></div>
+            <div class="mart-card p-4"><div class="text-[12.5px] text-[#475569]">Cost of Sold</div><div class="text-[20px] font-extrabold text-[#0f172a] mt-2">${fmtRs(state.costOfSold)}</div><div class="text-[11.5px] text-[#64748b]">Purchase cost</div></div>
+            <div class="mart-card p-4"><div class="text-[12.5px] text-[#475569]">Sold</div><div class="text-[22px] font-extrabold text-[#0f172a] mt-2">${m.displaySoldCount}</div><div class="text-[11.5px] text-[#64748b]">Total sales</div></div>
+          </div>
+          <div class="mart-card p-3 flex items-center gap-2.5">
+            <svg class="w-5 h-5 text-[#94a3b8]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="text" value="${esc(salesQuery)}" oninput="salesQuery=this.value; navigate('sales');" placeholder="Search phone, buyer, seller..." class="w-full text-[14px] outline-none bg-transparent" />
+          </div>
+          <div class="space-y-3">
+            ${filtered.length === 0 ? `<div class="mart-card p-6 text-center text-[13.5px] text-[#64748b]">No sales recorded.</div>` : filtered.map(s => `
+              <div class="mart-card p-4 space-y-3">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <div class="text-[15.5px] font-bold text-[#0f172a]">${esc(s.model)}${s.boughtBack ? ` <span class="ml-1.5 inline-block px-2 py-0.5 rounded-full bg-[#fef3c7] text-[#b45309] text-[10px] font-semibold align-middle">Bought Back</span>` : ''}</div>
+                    <div class="text-[12.5px] text-[#64748b]">Buyer: ${esc(s.buyer)}</div>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full bg-[#e6f9f2] text-[#059669] text-[12px] font-bold shrink-0">&uarr; +${fmtRs(s.profit)}</span>
+                </div>
+                <div class="flex items-end justify-between text-[13px]">
+                  <div class="flex gap-7">
+                    <div><div class="text-[11.5px] text-[#64748b]">Bought</div><div class="font-extrabold text-[#0f172a]">${fmtRs(s.bought)}</div></div>
+                    <div><div class="text-[11.5px] text-[#64748b]">Sold For</div><div class="font-extrabold text-[#0f172a]">${fmtRs(s.soldFor)}</div></div>
+                  </div>
+                  <span class="text-[12px] text-[#64748b]">${esc(s.date)}</span>
+                </div>
+                <div class="flex items-center gap-2.5">
+                  <button type="button" onclick="openReturnPhoneModal('${esc(s.id)}')" class="flex-1 bg-[#f59e0b] hover:bg-[#d97706] text-white font-semibold text-[13.5px] py-2.5 rounded-[12px] mart-shadow-amber">&#8634; Return Phone</button>
+                  <button type="button" onclick="deleteSoldSale('${esc(s.id)}')" aria-label="Delete sold phone" class="p-2.5 rounded-[12px] border border-[#fee2e2] bg-white text-[#dc2626] hover:bg-[#fee2e2]">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                  </button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPending() {
+      const m = getMetrics();
+      const list = (state.pending || []).filter(d => {
+        const agreed = Number(d.totalAgreed ?? d.agreed ?? 0);
+        const paid = Number(d.paidSoFar ?? d.paid ?? 0);
+        const rem = agreed - paid;
+        if (pendingFilter === 'active' && rem <= 0) return false;
+        if (pendingFilter === 'cleared' && rem > 0) return false;
+        const cust = d.customerName || d.customer || '';
+        const text = (cust + ' ' + (d.model || '') + ' ' + (d.phone || '') + ' ' + (d.cnic || '')).toLowerCase();
+        return text.includes(pendingQuery.toLowerCase());
+      });
+
+      return `
+        <div class="screen-fade space-y-3.5">
+          <div><h1 class="text-[22px] font-extrabold text-[#0f172a]">Pending Payments / Khata</h1><p class="text-[12.5px] text-[#64748b]">Track customer installments, pending dues &amp; collect remaining balances</p></div>
+          <div class="mart-card p-4 flex items-center justify-between">
+            <div><div class="text-[12.5px] text-[#475569]">Pending Receivables</div><div class="text-[22px] font-extrabold text-[#0f172a] mt-1">${fmtRs(m.pendingDues)}</div><div class="text-[12px] text-[#64748b]">${m.pendingCount} customers with unpaid balances</div></div>
+            <div class="w-11 h-11 rounded-[13px] bg-[#fef3c7] text-[#d97706] flex items-center justify-center font-bold">&#x1F4CB;</div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="mart-card p-4"><div class="text-[12px] text-[#475569]">Active Pending Accounts</div><div class="text-[22px] font-extrabold text-[#0f172a] mt-2">${m.pendingCount}</div><div class="text-[11.5px] text-[#64748b]">Phones reserved on installments</div></div>
+            <div class="mart-card p-4"><div class="text-[12px] text-[#475569]">Total Advance Received</div><div class="text-[20px] font-extrabold text-[#0f172a] mt-2">${fmtRs(m.advanceReceived)}</div><div class="text-[11.5px] text-[#64748b] truncate">Cash collected towards pending</div></div>
+          </div>
+          <div class="mart-card p-4 space-y-3">
+            <input type="text" value="${esc(pendingQuery)}" oninput="pendingQuery=this.value; navigate('pending');" placeholder="Search by customer name, phone, CNIC, model..." class="w-full border border-[#e2e8f0] rounded-[12px] px-3 py-2.5 text-[13px] outline-none" />
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+              ${[{ id: 'active', label: 'Active Pending' }, { id: 'cleared', label: 'Fully Cleared' }, { id: 'all', label: 'All Records' }].map(f => `
+                <button type="button" onclick="pendingFilter='${f.id}'; navigate('pending');" class="px-3 py-1.5 rounded-full text-[12px] font-semibold whitespace-nowrap ${pendingFilter === f.id ? 'bg-[#0077b6] text-white' : 'bg-[#f1f5f9] text-[#334155]'}">${f.label}</button>
+              `).join('')}
+            </div>
+          </div>
+          <div class="space-y-3">
+            ${list.length === 0 ? `<div class="mart-card p-6 text-center text-[13.5px] text-[#64748b]">No matching pending records found.</div>` : list.map(d => {
+              const cust = d.customerName || d.customer || 'Customer';
+              const agreed = Number(d.totalAgreed ?? d.agreed ?? 0);
+              const paid = Number(d.paidSoFar ?? d.paid ?? 0);
+              const rem = Math.max(0, agreed - paid);
+              const pct = Math.min(100, Math.round((paid / Math.max(1, agreed)) * 100));
+              return `
+                <div class="mart-card p-4 space-y-3">
+                  <div class="flex items-start justify-between">
+                    <div>
+                      <div class="text-[15.5px] font-bold text-[#0f172a]">${esc(cust)}</div>
+                      <div class="text-[12px] text-[#64748b]">&#9742; ${esc(d.phone || '.')}${d.cnic ? ' &bull; CNIC: ' + esc(d.cnic) : ''}</div>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-full text-[11.5px] font-semibold ${rem > 0 ? 'bg-[#fef3c7] text-[#d97706]' : 'bg-[#e6f9f2] text-[#059669]'}">${rem > 0 ? 'Pending' : 'Cleared'}</span>
+                  </div>
+                  <div class="text-[14.5px] font-bold text-[#0f172a]">${esc(d.model)}</div>
+                  <div class="bg-[#f4f8fb] rounded-[14px] p-3 space-y-2">
+                    <div class="flex justify-between text-[12.5px]"><span class="text-[#64748b]">Total Agreed:</span><span class="font-bold">${fmtRs(agreed)}</span></div>
+                    <div class="flex justify-between text-[12.5px]"><span class="text-[#059669] font-medium">Paid So Far:</span><span class="font-bold text-[#059669]">${fmtRs(paid)}</span></div>
+                    <div class="w-full h-2 rounded-full bg-[#dce6f0] overflow-hidden"><div class="h-full bg-[#0077b6] rounded-full" style="width:${pct}%"></div></div>
+                    <div class="flex justify-between text-[13px] pt-0.5"><span class="text-[#d97706] font-semibold">Remaining Dues:</span><span class="font-extrabold text-[#d97706]">${fmtRs(rem)}</span></div>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button type="button" onclick="openHistoryModal('${esc(d.id)}')" class="px-3.5 py-2.5 rounded-[12px] border border-[#e2e8f0] text-[13px] font-semibold">&#8634; History</button>
+                    <button type="button" onclick="openCollectModal('${esc(d.id)}')" ${rem <= 0 ? 'disabled' : ''} class="flex-1 bg-[#0077b6] disabled:opacity-50 text-white font-semibold text-[13.5px] py-2.5 rounded-[12px] mart-shadow-btn">&#128181; Collect</button>
+                    <button type="button" onclick="deletePending('${esc(d.id)}')" class="p-2.5 text-[#dc2626] hover:bg-[#fee2e2] rounded-[12px]">&#10005;</button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderQaraz(kind) {
+      const isDia = kind === 'dia';
+      const arr = isDia ? (state.qarazDia || []) : (state.qarazLia || []);
+      const totalRemaining = arr.reduce((acc, q) => acc + Math.max(0, Number(q.total || 0) - Number(q.paid || 0)), 0);
+
+      return `
+        <div class="screen-fade space-y-3.5">
+          <div class="flex items-center justify-between">
+            <div>
+              <h1 class="text-[22px] font-extrabold text-[#0f172a]">${isDia ? 'Qaraz Dia (Receivable)' : 'Qaraz Lia (Payable)'}</h1>
+              <p class="text-[12.5px] text-[#64748b]">${isDia ? 'Money others owe your shop' : 'Money your shop owes others'}</p>
+            </div>
+            <button type="button" onclick="openAddQarazModal('${kind}')" class="px-3.5 py-2 rounded-[12px] bg-[#0077b6] text-white text-[13px] font-semibold mart-shadow-btn">+ Add</button>
+          </div>
+          <div class="mart-card p-4 flex items-center justify-between">
+            <div><div class="text-[12.5px] text-[#64748b]">Total Outstanding</div><div class="text-[24px] font-extrabold ${isDia ? 'text-[#0077b6]' : 'text-[#d97706]'}">${fmtRs(totalRemaining)}</div></div>
+            <span class="px-3 py-1 rounded-full text-[12px] font-bold ${isDia ? 'bg-[#e0f2fe] text-[#0077b6]' : 'bg-[#fef3c7] text-[#d97706]'}">${arr.length} Records</span>
+          </div>
+          <div class="space-y-3">
+            ${arr.length === 0 ? `<div class="mart-card p-6 text-center text-[13.5px] text-[#64748b]">No records yet.</div>` : arr.map(q => {
+              const rem = Math.max(0, Number(q.total || 0) - Number(q.paid || 0));
+              return `
+                <div class="mart-card p-4 space-y-2.5">
+                  <div class="flex items-start justify-between">
+                    <div><div class="text-[15.5px] font-bold text-[#0f172a]">${esc(q.person)}</div><div class="text-[12px] text-[#64748b]">${esc(q.phone || 'No phone')} &bull; ${esc(q.date)}</div></div>
+                    <span class="px-2.5 py-1 rounded-full text-[11.5px] font-semibold ${rem > 0 ? 'bg-[#fef3c7] text-[#d97706]' : 'bg-[#e6f9f2] text-[#059669]'}">${rem > 0 ? 'Pending' : 'Settled'}</span>
+                  </div>
+                  <div class="text-[12.5px] text-[#475569]">${esc(q.note || '')}</div>
+                  <div class="flex justify-between text-[13px] bg-[#f4f8fb] p-3 rounded-[12px]">
+                    <div><span class="text-[#64748b]">Total:</span> <strong>${fmtRs(q.total)}</strong></div>
+                    <div><span class="text-[#059669]">Paid:</span> <strong>${fmtRs(q.paid)}</strong></div>
+                    <div><span class="text-[#dc2626]">Due:</span> <strong>${fmtRs(rem)}</strong></div>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    ${rem > 0 ? `<button type="button" onclick="openSettleQarazModal('${kind}','${esc(q.id)}')" class="flex-1 py-2.5 rounded-[12px] ${isDia ? 'bg-[#10b981] mart-shadow-green' : 'bg-[#0077b6] mart-shadow-btn'} text-white text-[13.5px] font-semibold">${isDia ? 'Receive Payment' : 'Pay Loan'}</button>` : `<div class="flex-1 py-2.5 rounded-[12px] bg-[#e6f9f2] text-[#059669] text-[13px] font-bold text-center">Fully Settled</div>`}
+                    <button type="button" onclick="deleteQaraz('${kind}','${esc(q.id)}')" aria-label="Delete record" class="p-2.5 rounded-[12px] text-[#dc2626] hover:bg-[#fee2e2]">&#128465;</button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMonthly() {
+      const m = getMetrics();
+      const list = (state.monthlyClosings || []).filter(c => (c.label || '').toLowerCase().includes(monthQuery.toLowerCase()));
+      const netProfit = m.grossProfit - m.totalExpenses;
+
+      return `
+        <div class="screen-fade space-y-3.5">
+          <div><h1 class="text-[22px] font-extrabold text-[#0f172a]">Monthly Profit Ledger</h1><p class="text-[12.5px] text-[#64748b]">Financial close records &amp; expense breakdown</p></div>
+          <div class="flex gap-2.5">
+            <select class="bg-white border border-[#e2e8f0] rounded-[12px] px-3 py-2.5 text-[13.5px] font-semibold text-[#0f172a]"><option>All Years</option><option>2026</option><option>2027</option></select>
+            <div class="flex-1 mart-card px-3 flex items-center gap-2">
+              <input type="text" value="${esc(monthQuery)}" oninput="monthQuery=this.value; navigate('monthly');" placeholder="Search month..." class="w-full text-[13.5px] outline-none bg-transparent" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="mart-card p-4"><div class="text-[12.5px] text-[#475569]">Net Profit</div><div class="text-[20px] font-extrabold text-[#0f172a] mt-2">+${fmtRs(netProfit)}</div><div class="text-[11.5px] text-[#64748b]">After expenses</div></div>
+            <div class="mart-card p-4"><div class="text-[12.5px] text-[#475569]">Expenses</div><div class="text-[20px] font-extrabold text-[#0f172a] mt-2">${fmtRs(m.totalExpenses)}</div><div class="text-[11.5px] text-[#64748b]">Total spend</div></div>
+            <div class="mart-card p-4"><div class="text-[12.5px] text-[#475569]">Revenue</div><div class="text-[20px] font-extrabold text-[#0f172a] mt-2">${fmtRs(state.revenue)}</div><div class="text-[11.5px] text-[#64748b]">${m.soldCount} sold</div></div>
+            <div class="mart-card p-4"><div class="text-[12.5px] text-[#475569]">Invested</div><div class="text-[20px] font-extrabold text-[#0f172a] mt-2">${fmtRs(state.invested)}</div><div class="text-[11.5px] text-[#64748b]">${state.totalDbProducts} bought</div></div>
+          </div>
+          ${list.map(c => {
+            const net = Number(c.salesProfit || 0) - Number(c.expenses || 0);
+            const margin = c.revenue ? ((net / c.revenue) * 100).toFixed(1) : '0.0';
+            return `
+              <div class="mart-card p-4 space-y-3">
+                <div class="flex items-center justify-between">
+                  <div><div class="text-[15.5px] font-bold text-[#0f172a]">${esc(c.label)}</div><div class="text-[12px] text-[#64748b]">${esc(c.month)}</div></div>
+                  <span class="px-3 py-1 rounded-full ${c.closed ? 'bg-[#e2e8f0] text-[#475569]' : 'bg-[#e6f9f2] text-[#059669]'} text-[12px] font-semibold">${c.closed ? 'Closed' : 'Active'}</span>
+                </div>
+                <div class="grid grid-cols-2 gap-y-2 text-[13px] pt-1">
+                  <div><span class="text-[#64748b] block text-[11.5px]">Bought</span><span class="font-bold text-[#0077b6]">${c.bought}</span></div>
+                  <div><span class="text-[#64748b] block text-[11.5px]">Invested</span><span class="font-bold text-[#0f172a]">${fmtRs(c.invested)}</span></div>
+                  <div><span class="text-[#64748b] block text-[11.5px]">Sold</span><span class="font-bold text-[#0077b6]">${c.sold}</span></div>
+                  <div><span class="text-[#64748b] block text-[11.5px]">Revenue</span><span class="font-bold text-[#0077b6]">${fmtRs(c.revenue)}</span></div>
+                  <div><span class="text-[#64748b] block text-[11.5px]">Sales Profit</span><span class="font-bold text-[#059669]">+${fmtRs(c.salesProfit)}</span></div>
+                  <div><span class="text-[#64748b] block text-[11.5px]">Expenses</span><span class="font-bold text-[#dc2626]">-${fmtRs(c.expenses)}</span></div>
+                </div>
+                <div class="bg-[#e6f9f2] rounded-[12px] px-3.5 py-2.5 flex items-center justify-between text-[13px]">
+                  <span class="font-bold text-[#059669]">&#8599; Net: +${fmtRs(net)}</span>
+                  <span class="font-semibold text-[#059669]">${margin}% margin</span>
+                </div>
+                <button type="button" onclick="openStatementModal('${esc(c.month)}')" class="w-full bg-[#0077b6] hover:bg-[#0284c7] text-white font-semibold text-[14px] py-3 rounded-[12px] mart-shadow-btn">&#10024; View Breakdown</button>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function renderExpenses() {
+      const m = getMetrics();
+      const scopeLabel = state.figureScope === 'monthly' ? 'Monthly' : 'Overall';
+      return `
+        <div class="screen-fade space-y-3.5">
+          <div class="flex items-center justify-between">
+            <div><h1 class="text-[22px] font-extrabold text-[#0f172a]">Shop Expenses</h1><p class="text-[12.5px] text-[#64748b]">${scopeLabel} operating costs deducted from cash</p></div>
+            <button type="button" onclick="openAddExpenseModal()" class="bg-[#0077b6] text-white text-[13px] font-semibold px-3.5 py-2 rounded-[12px] mart-shadow-btn">+ Add Expense</button>
+          </div>
+          <div class="mart-card p-4 flex items-center justify-between">
+            <div><div class="text-[12.5px] text-[#64748b]">${scopeLabel} Expenses</div><div class="text-[24px] font-extrabold text-[#dc2626]">${fmtRs(m.displayExpenses)}</div></div>
+            <span class="text-[12px] font-semibold text-[#64748b]">${(state.expenses || []).length} records</span>
+          </div>
+          <div class="space-y-2.5">
+            ${(state.expenses || []).length === 0 ? `<div class="mart-card p-6 text-center text-[13.5px] text-[#64748b]">No expenses recorded.</div>` : state.expenses.map(e => `
+              <div class="mart-card p-4 flex items-center justify-between">
+                <div><div class="text-[14.5px] font-bold text-[#0f172a]">${esc(e.title)}</div><div class="text-[12px] text-[#64748b]">${esc(e.category)} &bull; ${esc(e.date)}</div></div>
+                <div class="text-right"><div class="text-[15px] font-extrabold text-[#dc2626]">-${fmtRs(e.amount)}</div><button type="button" onclick="deleteExpense('${esc(e.id)}')" class="text-[11.5px] text-[#64748b] hover:text-[#dc2626]">Delete</button></div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCash() {
+      const m = getMetrics();
+      const availableStock = getAvailableStockCost();
+      const liveNetWorth = (Number(state.cash) || 0) + availableStock + m.pendingDues;
+      return `
+        <div class="screen-fade space-y-3.5">
+          <div><h1 class="text-[22px] font-extrabold text-[#0f172a]">Settings &amp; Cash Management</h1><p class="text-[12.5px] text-[#64748b]">Configure available cash, shop capital, deposits, and automated tracking</p></div>
+          <div class="mart-card p-4 space-y-3.5">
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-[14px] bg-[#e0f2fe] text-[#0077b6] flex items-center justify-center font-bold">&#x1F45B;</div>
+              <div><div class="text-[12.5px] text-[#64748b]">Total Available Cash</div><div class="text-[24px] font-extrabold text-[#0f172a]">${fmtRs(state.cash)}</div></div>
+            </div>
+            <button type="button" onclick="openSetCashModal()" class="w-full py-3 rounded-[13px] bg-[#f1f6fa] hover:bg-[#e2e8f0] text-[#0f172a] font-semibold text-[14px]">&#9998; Set Exact Balance</button>
+            <div class="space-y-2.5 pt-1">
+              <div class="bg-[#f4f8fb] rounded-[14px] p-3.5"><div class="text-[12px] text-[#64748b]">Stock Inventory Cost (Available Only)</div><div class="text-[16px] font-extrabold text-[#0f172a]">${fmtRs(availableStock)}</div></div>
+              <div class="bg-[#f4f8fb] rounded-[14px] p-3.5"><div class="text-[12px] text-[#64748b]">Total Shop Net Worth (Cash + Stock + Pending)</div><div class="text-[16px] font-extrabold text-[#0077b6]">${fmtRs(liveNetWorth)}</div></div>
+              <div class="bg-[#f4f8fb] rounded-[14px] p-3.5"><div class="text-[12px] text-[#64748b]">Total Expenses</div><div class="text-[16px] font-extrabold text-[#dc2626]">${fmtRs(m.totalExpenses)}</div></div>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5 pt-1">
+              <div class="bg-[#e6f9f2] rounded-[12px] p-3"><div class="text-[11px] font-semibold text-[#059669]">Monthly Withdraw</div><div class="text-[15px] font-extrabold text-[#0f172a]">${fmtRs(m.monthlyWithdraw)}</div><div class="text-[10.5px] text-[#64748b]">Overall: ${fmtRs(m.overallWithdraw)}</div></div>
+              <div class="bg-[#e0f2fe] rounded-[12px] p-3"><div class="text-[11px] font-semibold text-[#0077b6]">Monthly Deposit</div><div class="text-[15px] font-extrabold text-[#0f172a]">${fmtRs(m.monthlyDeposit)}</div><div class="text-[10.5px] text-[#64748b]">Overall: ${fmtRs(m.overallDeposit)}</div></div>
+            </div>
+            <div class="grid grid-cols-2 gap-3 pt-1">
+              <button type="button" onclick="openCashTxModal('deposit')" class="bg-[#10b981] text-white font-semibold text-[14px] py-3 rounded-[13px] mart-shadow-green">+ Deposit Cash</button>
+              <button type="button" onclick="openCashTxModal('withdraw')" class="bg-[#f59e0b] text-white font-semibold text-[14px] py-3 rounded-[13px] mart-shadow-amber">&minus; Withdraw Cash</button>
+            </div>
+          </div>
+
+          <div class="mart-card p-4 space-y-2.5">
+            <div class="font-bold text-[15px] text-[#0f172a]">Deposit &amp; Withdraw History</div>
+            <div class="divide-y divide-[#f1f5f9]">
+              ${(state.cashLogs || []).length === 0 ? `<div class="py-3 text-[13px] text-[#64748b] text-center">No cash logs yet.</div>` : state.cashLogs.map(c => `
+                <div class="py-2.5 flex items-center justify-between text-[13px]">
+                  <div><div class="font-semibold text-[#0f172a]">${esc(c.note || (c.type === 'deposit' ? 'Cash Deposit' : 'Cash Withdraw'))}</div><div class="text-[11.5px] text-[#64748b]">${esc(c.date)} &bull; ${esc((c.type || '').toUpperCase())}</div></div>
+                  <span class="font-extrabold ${c.type === 'deposit' ? 'text-[#059669]' : 'text-[#d97706]'}">${c.type === 'deposit' ? '+' : '-'}${fmtRs(c.amount)}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="mart-card p-4 space-y-2.5 text-[13.5px]">
+            <div class="flex items-center gap-2 text-[15.5px] font-bold text-[#0f172a] mb-1">&#9776; System &amp; Storage</div>
+            <div class="flex justify-between"><span class="text-[#64748b]">Database</span><span class="font-bold">Offline SQLite (Local Storage)</span></div>
+            <div class="flex justify-between"><span class="text-[#64748b]">Database Version</span><span class="font-bold">v4.5 (iOS PWA)</span></div>
+            <div class="flex justify-between"><span class="text-[#64748b]">Total Devices in DB</span><span class="font-bold">${state.totalDbProducts} Products</span></div>
+            <div class="flex justify-between"><span class="text-[#64748b]">Total Sales Ledger</span><span class="font-bold">${m.soldCount} Transactions</span></div>
+            <div class="flex justify-between"><span class="text-[#64748b]">Total Expenses Logged</span><span class="font-bold">${(state.expenses || []).length} Records</span></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderBackupSecurity() {
+      const bioChecked = !!(state.biometricEnabled || (state.auth && state.auth.biometricEnabled));
+      const method = (state.auth && state.auth.biometricMethod) || 'faceid';
+      return `
+        <div class="screen-fade space-y-3.5">
+          <div class="mart-card p-4 space-y-3">
+            <div class="flex justify-between items-center">
+              <div><div class="font-bold text-[15px]">WhatsApp-Style Drive Backup</div><div class="text-[11px] text-[#64748b]">Export file &rarr; Upload to Google Drive &rarr; Restore on new phone</div></div>
+              <span class="text-[11px] font-semibold text-[#059669] bg-[#e6f9f2] px-2.5 py-0.5 rounded-full">Auto-Saved</span>
+            </div>
+            <div class="text-[12px] text-[#64748b]">Last backup: <strong class="text-[#0f172a]">${esc(state.lastAutoBackup)}</strong></div>
+            <button type="button" onclick="downloadBackupJSON()" class="w-full py-3 rounded-[12px] bg-[#10b981] text-white text-[13.5px] font-bold mart-shadow-green">Backup Now (Create Drive File)</button>
+            <div class="grid grid-cols-2 gap-2.5">
+              <a href="https://drive.google.com" target="_blank" rel="noopener noreferrer" class="py-2.5 rounded-[12px] border border-[#cbd5e1] bg-[#f8fafc] text-[12.5px] font-semibold text-center text-[#0077b6]">Open Google Drive</a>
+              <label class="py-2.5 rounded-[12px] border border-[#0077b6] bg-[#e0f2fe]/50 text-[12.5px] font-semibold text-center text-[#0077b6] cursor-pointer">
+                Restore Backup File
+                <input type="file" accept=".json,.kmmbak,application/json" onchange="restoreBackupFile(event)" class="hidden" />
+              </label>
+            </div>
+            <button type="button" onclick="resetDemoData()" class="w-full py-2 rounded-[12px] border border-[#fecaca] text-[#dc2626] text-[12.5px] font-semibold">Reset to Default Demo Data</button>
+          </div>
+          <div class="mart-card p-4 space-y-3">
+            <div class="font-bold text-[15px]">Biometric Login (iOS / Android)</div>
+            <div class="flex items-center justify-between text-[13px]"><span>Enable Face ID / Fingerprint</span><input type="checkbox" ${bioChecked ? 'checked' : ''} onchange="toggleBiometricRegistration(this)" class="w-4 h-4 accent-[#0077b6]" /></div>
+            <div class="text-[11.5px] text-[#64748b]">Uses real WebAuthn hardware verification. Works on your live HTTPS GitHub Pages URL in Safari (iOS) or Chrome (Android).</div>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="state.auth.biometricMethod='faceid'; saveState(); syncBiometricUI(); navigate('backup');" class="py-2 rounded-[10px] text-[12px] font-semibold ${method === 'faceid' ? 'bg-[#0077b6] text-white' : 'bg-[#f1f6fa]'}">Face ID</button>
+              <button type="button" onclick="state.auth.biometricMethod='fingerprint'; saveState(); syncBiometricUI(); navigate('backup');" class="py-2 rounded-[10px] text-[12px] font-semibold ${method === 'fingerprint' ? 'bg-[#0077b6] text-white' : 'bg-[#f1f6fa]'}">Fingerprint</button>
+            </div>
+          </div>
+          <div class="mart-card p-4 space-y-2.5">
+            <div class="font-bold text-[15px]">Change Username &amp; Password</div>
+            <form onsubmit="submitChangeCredentials(event)" class="space-y-2.5">
+              <input id="cpCurrent" type="password" required placeholder="Current password *" class="w-full border border-[#cbd5e1] rounded-[12px] px-3 py-2 text-[13px] outline-none" />
+              <input id="cpUser" type="text" required value="${esc((state.auth && state.auth.username) || 'admin')}" placeholder="New username *" class="w-full border border-[#cbd5e1] rounded-[12px] px-3 py-2 text-[13px] outline-none" />
+              <input id="cpNew" type="password" required placeholder="New password *" class="w-full border border-[#cbd5e1] rounded-[12px] px-3 py-2 text-[13px] outline-none" />
+              <input id="cpConfirm" type="password" required placeholder="Confirm new password *" class="w-full border border-[#cbd5e1] rounded-[12px] px-3 py-2 text-[13px] outline-none" />
+              <button type="submit" class="w-full py-2.5 rounded-[12px] bg-[#0077b6] text-white text-[13px] font-semibold mart-shadow-btn">Update Username &amp; Password</button>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    // MODALS
+    function openModal(title, html) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').innerHTML = html;
+      modalBackdrop.classList.remove('hidden');
+      modalBackdrop.classList.add('flex');
+    }
+    function closeModal() {
+      modalBackdrop.classList.add('hidden');
+      modalBackdrop.classList.remove('flex');
+    }
+    modalBackdrop.addEventListener('click', (e) => { if (e.target === modalBackdrop) closeModal(); });
+
+    function openAddProductModal() {
+      openModal('Add New Phone to Stock', `
+        <form onsubmit="submitAddProduct(event)" class="space-y-3">
+          <div class="text-[11px] font-extrabold tracking-wider text-[#0077b6] uppercase">Phone Information</div>
+          <div><label class="block text-[12px] font-semibold mb-1">Phone Name / Model <span class="text-[#dc2626]">*</span></label><input name="model" required placeholder="e.g. iPhone 13 Pro Max, Galaxy S23" class="w-full border border-[#cbd5e1] rounded-[12px] px-3 py-2.5 text-[13.5px] outline-none" /></div>
+          <div><label class="block text-[12px] font-semibold mb-1">Company / Brand <span class="text-[#dc2626]">*</span></label><input name="brand" required placeholder="e.g. Apple, Samsung" class="w-full border border-[#cbd5e1] rounded-[12px] px-3 py-2.5 text-[13.5px] outline-none" /></div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div><label class="block text-[12px] font-semibold mb-1">IMEI 1 (Optional)</label><input name="imei" placeholder="15-digit IMEI" class="w-full border border-[#cbd5e1] rounded-[12px] px-3 py-2 text-[13px] outline-none" /></div>
+            <div><label class="block text-[12px] font-semibold mb-1">IMEI 2 (Optional)</label><input name="imei2" placeholder="Second IMEI" class="w-full border border-[#cbd5e1] rounded-[12px] px-3 py-2 text-[13px] outline-none" /></div>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div><label class="block text-[12px] font-semibold mb-1">RAM (Optional)</label><input name="ram" placeholder="e.g. 4 GB, 8 GB" class="w-full border border-[#cbd5e1] rounded-[12px] px-3 py-2 text-[13px] outline-none" /></div>
+            <div><label class="block text-[12px] font-semibold mb-1">Storage (Optional)</label><input name="storage" placeholder="e.g. 64 GB, 128 GB" class="w-full border border-[#cbd5e1] rounded-[12px] px-3 py-2 text-[13px] outline-none" /></div>
+          </div>
+          <div><label class="block text-[12px] font-semibold mb-1">PTA Approval Status <span class="text-[#dc2626]">*</span></label><select name="pta" class="w-full border border-[#0077b6] bg-[#e0f2fe]/40 rounded-[12px] px-3 py-2.5 text-[13.5px] font-semibold text-[#0077b6] outline-none"><option value="true">PTA Approved</option><option value="false">Non-PTA</option></select></div>
+          <div class="text-[11px] font-extrabold tracking-wider text-[#0077b6] uppercase pt-1">Purchased From (Seller Information)</div>
+          <input name="sellerName" placeholder="Seller Name (e.g. Ali Khan)" class="w-full border border-[#cbd5e1] rounded-[12px] px-3 py-2 text-[13px] outline-none" />
+          <div class="grid grid-cols-2 gap-2.5">
+            <input name="sellerPhone" placeholder="Seller Phone" class="w-full border border-[#cbd5e1] rounded-[12px] px-3 py-2 text-[13px] outline-none" />
+            <input name="sellerCnic" placeholder="Seller CNIC" class="w-full border border-[#cbd5e1] rounded-[12px] px-3 py-2 text-[13px] outline-none" />
+          </div>
+          <div class="text-[11px] font-extrabold tracking-wider text-[#0077b6] uppercase pt-1">Price &amp; Costing</div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div><label class="block text-[12px] font-semibold mb-1">Purchase Price <span class="text-[#dc2626]">*</span></label><input name="purchase" type="number" min="0" required placeholder="e.g. 50000" class="w-full border border-[#cbd5e1] rounded-[12px] px-3 py-2 text-[13.5px] outline-none" /></div>
+            <div><label class="block text-[12px] font-semibold mb-1">Expected Selling Price</label><input name="expected" type="number" min="0" placeholder="e.g. 55000" class="w-full border border-[#cbd5e1] rounded-[12px] px-3 py-2 text-[13.5px] outline-none" /></div>
+          </div>
+          <div class="flex gap-2.5 pt-2">
+            <button type="button" onclick="closeModal()" class="flex-1 py-3 rounded-[12px] border border-[#cbd5e1] font-semibold text-[13.5px]">Cancel</button>
+            <button type="submit" class="flex-1 bg-[#0077b6] text-white font-semibold py-3 rounded-[12px] mart-shadow-btn">&#10003; Add Product</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function submitAddProduct(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const purchase = Number(fd.get('purchase')) || 0;
+      const expected = Number(fd.get('expected')) || (purchase + 2000);
+      state.products.unshift({
+        id: 'p_' + Date.now(),
+        model: (fd.get('model') || '').trim(),
+        brand: (fd.get('brand') || 'Generic').trim(),
+        imei: (fd.get('imei') || '').trim(),
+        imei2: (fd.get('imei2') || '').trim(),
+        ram: (fd.get('ram') || '').trim(),
+        storage: (fd.get('storage') || '').trim(),
+        sellerName: (fd.get('sellerName') || '').trim(),
+        sellerPhone: (fd.get('sellerPhone') || '').trim(),
+        sellerCnic: (fd.get('sellerCnic') || '').trim(),
+        purchase,
+        expected,
+        pta: fd.get('pta') === 'true',
+        status: 'available',
+        month: state.activeMonth,
+      });
+      state.cash = Math.max(0, Number(state.cash || 0) - purchase);
+      state.invested = Number(state.invested || 0) + purchase;
+      state.totalDbProducts = Number(state.totalDbProducts || 0) + 1;
+      const mObj = state.monthlyClosings.find(m => m.month === state.activeMonth);
+      if (mObj) { mObj.bought += 1; mObj.invested += purchase; }
+      saveState();
+      closeModal();
+      navigate(currentScreen);
+      showToast('Phone added to stock & cash deducted');
+    }
+
+    function openEditProductModal(id) {
+      const p = state.products.find(x => x.id === id);
+      if (!p) return;
+      openModal(`Edit Product — ${p.model}`, `
+        <form onsubmit="submitEditProduct(event, '${esc(id)}')" class="space-y-3">
+          <div class="text-[11px] font-extrabold tracking-wider text-[#0077b6] uppercase">Phone Information</div>
+          <div><label class="block text-[12px] font-semibold mb-1">Phone Name / Model <span class="text-[#dc2626]">*</span></label><input name="model" required value="${esc(p.model || '')}" class="w-full border border-[#cbd5e1] rounded-[12px] px-3 py-2.5 text-[13.5px] outline-none" /></div>
+          <div><label class="block text-[12px] font-semibold mb-1">Company / Brand <span class="text-[#dc2626]">*</span></label><input name="brand" required value="${esc(p.brand || '')}" class="w-full border border-[#cbd5e1] rounded-[12px] px-3 py-2.5 text-[13.5px] outline-none" /></div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div><label class="block text-[12px] font-semibold mb-1">IMEI 1</label><input name="imei" value="${esc(p.imei || '')}" class="w-full border border-[#cbd5e1] rounded-[12px] px-3 py-2 text-[13px] outline-none" /></div>
+            <div><label class="block text-[12px] font-semibold mb-1">IMEI 2</label><input name="imei2" value="${esc(p.imei2 || '')}" class="w-full border border-[#cbd5e1] rounded-[12px] px-3 py-2 text-[13px] outline-none" /></div>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div><label class="block text-[12px] font-semibold mb-1">RAM</label><input name="ram" value="${esc(p.ram || '')}" class="w-full border border-[#cbd5e1] rounded-[12px] px-3 py-2 text-[13px] outline-none" /></div>
+            <div><label class="block text-[12px] font-semibold mb-1">Storage</label><input name="storage" value="${esc(p.storage || '')}" class="w-full border border-[#cbd5e1] rounded-[12px] px-3 py-2 text-[13px] outline-none" /></div>
+          </div>
+          <div><label class="block text-[12px] font-semibold mb-1">PTA Approval Status</label><select name="pta" class="w-full border border-[#0077b6] bg-[#e0f2fe]/40 rounded-[12px] px-3 py-2.5 text-[13.5px] font-semibold text-[#0077b6] outline-none"><option value="true" ${p.pta ? 'selected' : ''}>PTA Approved</option><option value="false" ${!p.pta ? 'selected' : ''}>Non-PTA</option></select></div>
+          <div class="text-[11px] font-extrabold tracking-wider text-[#0077b6] uppercase pt-1">Seller Information</div>
+          <input name="sellerName" value="${esc(p.sellerName || '')}" placeholder="Seller Name" class="w-full border border-[#cbd5e1] rounded-[12px] px-3 py-2 text-[13px] outline-none" />
+          <div class="grid grid-cols-2 gap-2.5">
+            <input name="sellerPhone" value="${esc(p.sellerPhone || '')}" placeholder="Seller Phone" class="w-full border border-[#cbd5e1] rounded-[12px] px-3 py-2 text-[13px] outline-none" />
+            <input name="sellerCnic" value="${esc(p.sellerCnic || '')}" placeholder="Seller CNIC" class="w-full border border-[#cbd5e1] rounded-[12px] px-3 py-2 text-[13px] outline-none" />
+          </div>
+          <div class="text-[11px] font-extrabold tracking-wider text-[#0077b6] uppercase pt-1">Price &amp; Cash Sync</div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div><label class="block text-[12px] font-semibold mb-1">Purchase Price <span class="text-[#dc2626]">*</span></label><input name="purchase" type="number" required value="${p.purchase || 0}" class="w-full border border-[#cbd5e1] rounded-[12px] px-3 py-2 text-[13.5px] outline-none" /></div>
+            <div><label class="block text-[12px] font-semibold mb-1">Expected Selling</label><input name="expected" type="number" value="${p.expected || 0}" class="w-full border border-[#cbd5e1] rounded-[12px] px-3 py-2 text-[13.5px] outline-none" /></div>
+          </div>
+          <div class="text-[11.5px] text-[#64748b] bg-[#f4f8fb] rounded-[10px] p-2.5">Changing purchase price automatically adjusts Total Available Cash (+ or &minus; the difference).</div>
+          <div class="flex gap-2.5 pt-1">
+            <button type="button" onclick="closeModal()" class="flex-1 py-3 rounded-[12px] border border-[#cbd5e1] font-semibold text-[13.5px]">Cancel</button>
+            <button type="submit" class="flex-1 bg-[#0077b6] text-white font-semibold py-3 rounded-[12px] mart-shadow-btn">Save Changes</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function submitEditProduct(e, id) {
+      e.preventDefault();
+      const p = state.products.find(x => x.id === id);
+      if (!p) return;
+      const fd = new FormData(e.target);
+      const oldPurchase = Number(p.purchase || 0);
+      const newPurchase = Number(fd.get('purchase') || 0);
+      const diff = newPurchase - oldPurchase;
+      const modelName = (fd.get('model') || p.model).trim();
+
+      p.model = modelName;
+      p.brand = (fd.get('brand') || '').trim();
+      p.imei = (fd.get('imei') || '').trim();
+      p.imei2 = (fd.get('imei2') || '').trim();
+      p.ram = (fd.get('ram') || '').trim();
+      p.storage = (fd.get('storage') || '').trim();
+      p.pta = fd.get('pta') === 'true';
+      p.sellerName = (fd.get('sellerName') || '').trim();
+      p.sellerPhone = (fd.get('sellerPhone') || '').trim();
+      p.sellerCnic = (fd.get('sellerCnic') || '').trim();
+      p.purchase = newPurchase;
+      p.expected = Number(fd.get('expected') || newPurchase + 2000);
+
+      const todayStr = new Date().toISOString().slice(0, 10);
+      if (diff > 0) {
+        state.cash = Math.max(0, Number(state.cash || 0) - diff);
+        state.cashLogs.unshift({
+          id: 'c_edit_inc_' + Date.now(),
+          type: 'withdraw',
+          amount: diff,
+          note: `Product Price Edit (+): ${modelName}`,
+          date: todayStr,
+        });
+      } else if (diff < 0) {
+        const credit = Math.abs(diff);
+        state.cash = Number(state.cash || 0) + credit;
+        state.cashLogs.unshift({
+          id: 'c_edit_dec_' + Date.now(),
+          type: 'deposit',
+          amount: credit,
+          note: `Product Price Edit (-): ${modelName}`,
+          date: todayStr,
+        });
+      }
+
+      saveState();
+      closeModal();
+      updateBadges();
+      navigate(currentScreen);
+      showToast(diff === 0 ? 'Product updated' : `Product updated & cash adjusted (${diff > 0 ? '-' : '+'}${fmtRs(Math.abs(diff))})`);
+    }
+
+    function deleteProduct(id) {
+      const p = state.products.find(x => x.id === id);
+      if (!p) return;
+      const isAvailable = !p.status || p.status === 'available';
+      const refundAmt = isAvailable ? Number(p.purchase || 0) : 0;
+      openModal('Delete Product', `
+        <div class="space-y-3.5 text-[13.5px]">
+          <div class="bg-[#f4f8fb] rounded-[14px] p-3.5 space-y-1.5">
+            <div class="font-bold text-[#0f172a] text-[15px]">${esc(p.model)}</div>
+            <div class="text-[#64748b]">Status: <strong class="text-[#0f172a]">${isAvailable ? 'In Stock' : esc(p.status)}</strong></div>
+            <div class="text-[#64748b]">Purchase Price: <strong class="text-[#0077b6]">${fmtRs(p.purchase)}</strong></div>
+          </div>
+          ${refundAmt > 0 ? `
+            <div class="bg-[#e6f9f2] border border-[#10b981]/30 rounded-[12px] p-3 text-[#059669] font-semibold">
+              Refunding ${fmtRs(refundAmt)} back to Total Available Cash &amp; Deposit Ledger.
+            </div>
+          ` : `
+            <div class="text-[#64748b] text-[12.5px]">Non-available items do not add a cash refund on deletion.</div>
+          `}
+          <div class="flex gap-2.5 pt-1">
+            <button type="button" onclick="closeModal()" class="flex-1 py-2.5 rounded-[12px] border border-[#cbd5e1] font-semibold">Cancel</button>
+            <button type="button" onclick="confirmDeleteProduct('${esc(id)}')" class="flex-1 py-2.5 rounded-[12px] bg-[#dc2626] text-white font-semibold">${refundAmt > 0 ? 'Delete & Refund' : 'Delete'}</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function confirmDeleteProduct(id) {
+      const p = state.products.find(x => x.id === id);
+      if (!p) return;
+      const isAvailable = !p.status || p.status === 'available';
+      const refundAmt = isAvailable ? Number(p.purchase || 0) : 0;
+      state.products = state.products.filter(x => x.id !== id);
+      if (p.status === 'sold') {
+        state.sales = state.sales.filter(s => s.productId !== id && s.model !== p.model);
+      }
+      if (isAvailable) {
+        state.cash = Number(state.cash || 0) + refundAmt;
+        state.invested = Math.max(0, Number(state.invested || 0) - refundAmt);
+        state.cashLogs.unshift({
+          id: 'c_ref_' + Date.now(),
+          type: 'deposit',
+          amount: refundAmt,
+          note: `Product Deleted Refund: ${p.model}`,
+          date: new Date().toISOString().slice(0, 10),
+        });
+        const mObj = state.monthlyClosings.find(m => m.month === (p.month || state.activeMonth));
+        if (mObj) {
+          mObj.bought = Math.max(0, mObj.bought - 1);
+          mObj.invested = Math.max(0, mObj.invested - refundAmt);
+        }
+        showToast(`Deleted ${p.model} & refunded ${fmtRs(refundAmt)} to cash`);
+      } else {
+        showToast(`Deleted ${p.model} completely`);
+      }
+      saveState();
+      closeModal();
+      updateBadges();
+      navigate(currentScreen);
+    }
+
+    // SELL & PENDING / INSTALLMENT
+    function openSellModal(id) {
+      const p = state.products.find(x => x.id === id);
+      if (!p) return;
+      openModal(`Sell ${p.model}`, `
+        <form onsubmit="submitSell(event, '${esc(id)}')" class="space-y-3">
+          <div class="grid grid-cols-2 gap-2 bg-[#f4f8fb] p-1 rounded-[12px]">
+            <label class="cursor-pointer">
+              <input type="radio" name="saleType" value="cash" checked onchange="toggleSellMode('cash')" class="sr-only peer" />
+              <div class="text-center py-2 rounded-[10px] text-[12.5px] font-bold text-[#475569] peer-checked:bg-[#10b981] peer-checked:text-white transition">Full Cash Sale</div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="saleType" value="pending" onchange="toggleSellMode('pending')" class="sr-only peer" />
+              <div class="text-center py-2 rounded-[10px] text-[12.5px] font-bold text-[#475569] peer-checked:bg-[#f59e0b] peer-checked:text-white transition">Pending / Installment</div>
+            </label>
+          </div>
+
+          <div>
+            <label class="block text-[12.5px] font-semibold mb-1">Customer / Buyer Name <span class="text-[#dc2626]">*</span></label>
+            <input name="buyer" required placeholder="e.g. Ali Bhai Saddar" class="w-full border border-[#cbd5e1] rounded-[12px] px-3 py-2.5 text-[14px] outline-none" />
+          </div>
+
+          <div id="pendingOnlyFields" class="hidden space-y-2.5 bg-[#fef3c7]/45 border border-[#f59e0b]/30 rounded-[14px] p-3">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#b45309]">Installment / Khata Details</div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[11.5px] font-semibold mb-1">Phone (Optional)</label>
+                <input name="buyerPhone" placeholder="0300-1234567" class="w-full border border-[#cbd5e1] bg-white rounded-[10px] px-2.5 py-2 text-[13px] outline-none" />
+              </div>
+              <div>
+                <label class="block text-[11.5px] font-semibold mb-1">CNIC (Optional)</label>
+                <input name="buyerCnic" placeholder="35201-..." class="w-full border border-[#cbd5e1] bg-white rounded-[10px] px-2.5 py-2 text-[13px] outline-none" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11.5px] font-semibold mb-1">Advance / Paid So Far (Rs.)</label>
+              <input name="advancePaid" type="number" min="0" value="0" placeholder="0" class="w-full border border-[#cbd5e1] bg-white rounded-[10px] px-3 py-2 text-[13.5px] outline-none" />
+            </div>
+          </div>
+
+          <div>
+            <label id="sellPriceLabel" class="block text-[12.5px] font-semibold mb-1">Selling Price (Rs.) <span class="text-[#dc2626]">*</span></label>
+            <input name="soldFor" type="number" min="1" required value="${p.expected}" class="w-full border border-[#cbd5e1] rounded-[12px] px-3 py-2.5 text-[14px] outline-none" />
+          </div>
+
+          <button id="sellSubmitBtn" type="submit" class="w-full bg-[#10b981] text-white font-semibold py-3 rounded-[12px] mart-shadow-green">Confirm Full Cash Sale</button>
+        </form>
+      `);
+    }
+
+    function toggleSellMode(mode) {
+      const box = document.getElementById('pendingOnlyFields');
+      const priceLabel = document.getElementById('sellPriceLabel');
+      const btn = document.getElementById('sellSubmitBtn');
+      const isPending = mode === 'pending';
+      if (box) box.classList.toggle('hidden', !isPending);
+      if (priceLabel) priceLabel.innerHTML = (isPending ? 'Total Agreed Selling Price (Rs.)' : 'Selling Price (Rs.)') + ' <span class="text-[#dc2626]">*</span>';
+      if (btn) {
+        btn.textContent = isPending ? 'Save as Pending / Installment' : 'Confirm Full Cash Sale';
+        btn.className = isPending
+          ? 'w-full bg-[#f59e0b] text-white font-semibold py-3 rounded-[12px] mart-shadow-amber'
+          : 'w-full bg-[#10b981] text-white font-semibold py-3 rounded-[12px] mart-shadow-green';
+      }
+    }
+
+    function submitSell(e, id) {
+      e.preventDefault();
+      const p = state.products.find(x => x.id === id);
+      if (!p) return;
+      const fd = new FormData(e.target);
+      const saleType = fd.get('saleType') || 'cash';
+      const totalAgreed = Number(fd.get('soldFor')) || 0;
+      const buyer = (fd.get('buyer') || '').trim();
+      if (!buyer) { showToast('Please enter customer name'); return; }
+      if (totalAgreed <= 0) { showToast('Enter a valid selling price'); return; }
+
+      const todayStr = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+      const todayIso = new Date().toISOString().slice(0, 10);
+
+      if (saleType === 'pending') {
+        const paidSoFar = Math.max(0, Number(fd.get('advancePaid')) || 0);
+        if (paidSoFar >= totalAgreed) {
+          showToast('Advance must be less than Total Agreed Price');
+          return;
+        }
+        const remaining = totalAgreed - paidSoFar;
+        const phone = (fd.get('buyerPhone') || '').trim();
+        const cnic = (fd.get('buyerCnic') || '').trim();
+
+        p.status = 'pending';
+        state.pending.unshift({
+          id: 'd_' + Date.now(),
+          productId: p.id,
+          model: p.model,
+          customerName: buyer,
+          customer: buyer,
+          phone,
+          cnic,
+          purchasePrice: Number(p.purchase || 0),
+          totalAgreed,
+          agreed: totalAgreed,
+          paidSoFar,
+          paid: paidSoFar,
+          remaining,
+          status: 'Pending',
+          date: todayStr,
+          month: state.activeMonth,
+          history: paidSoFar > 0 ? [{ amount: paidSoFar, date: todayStr, note: 'Initial advance' }] : [],
+        });
+
+        if (paidSoFar > 0) {
+          state.cash = Number(state.cash || 0) + paidSoFar;
+          state.cashLogs.unshift({
+            id: 'c_adv_' + Date.now(),
+            type: 'deposit',
+            amount: paidSoFar,
+            note: `Installment Advance: ${p.model} - ${buyer}`,
+            date: todayIso,
+          });
+        }
+
+        saveState();
+        closeModal();
+        updateBadges();
+        navigate('pending');
+        showToast(`Added ${p.model} to Pending Dues (${fmtRs(remaining)} remaining)`);
+        return;
+      }
+
+      const profit = totalAgreed - Number(p.purchase || 0);
+      p.status = 'sold';
+      state.cash = Number(state.cash || 0) + totalAgreed;
+      state.revenue = Number(state.revenue || 0) + totalAgreed;
+      state.costOfSold = Number(state.costOfSold || 0) + Number(p.purchase || 0);
+      state.grossProfit = Number(state.grossProfit || 0) + profit;
+      state.cashLogs.unshift({
+        id: 'c_sale_' + Date.now(),
+        type: 'deposit',
+        amount: totalAgreed,
+        note: `Phone Sold: ${p.model} - ${buyer}`,
+        date: todayIso,
+      });
+      state.sales.unshift({
+        id: 's_' + Date.now(),
+        productId: p.id,
+        model: p.model,
+        buyer,
+        bought: Number(p.purchase || 0),
+        soldFor: totalAgreed,
+        profit,
+        date: todayStr,
+        month: state.activeMonth,
+        returned: false,
+      });
+      const mObj = state.monthlyClosings.find(m => m.month === state.activeMonth);
+      if (mObj) { mObj.sold += 1; mObj.revenue += totalAgreed; mObj.salesProfit += profit; }
+      saveState();
+      closeModal();
+      updateBadges();
+      navigate(currentScreen);
+      showToast(`Sold ${p.model} (+${fmtRs(profit)})`);
+    }
+
+    // RETURN PHONE (BUYBACK) — KEEPS ORIGINAL SALE CLOSED
+    function openReturnPhoneModal(id) {
+      const s = state.sales.find(x => x.id === id);
+      if (!s) return;
+      openModal(`Return Phone — ${s.model}`, `
+        <form onsubmit="submitReturnPhone(event, '${esc(id)}')" class="space-y-3">
+          <div class="bg-[#fef3c7]/60 border border-[#f59e0b]/30 rounded-[12px] p-3 text-[12.5px] text-[#92400e]">
+            Original sale: <strong>${fmtRs(s.soldFor)}</strong> &bull; Original cost: <strong>${fmtRs(s.bought)}</strong>
+          </div>
+          <div>
+            <label class="block text-[12px] font-semibold mb-1">Customer Name <span class="text-[#dc2626]">*</span></label>
+            <input name="customerName" required value="${esc(s.buyer || '')}" placeholder="Customer full name" class="w-full border border-[#cbd5e1] rounded-[12px] px-3 py-2.5 text-[13.5px] outline-none" />
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[12px] font-semibold mb-1">Phone Number</label>
+              <input name="customerPhone" placeholder="0300-1234567" class="w-full border border-[#cbd5e1] rounded-[12px] px-3 py-2 text-[13px] outline-none" />
+            </div>
+            <div>
+              <label class="block text-[12px] font-semibold mb-1">CNIC Number</label>
+              <input name="customerCnic" placeholder="35201-..." class="w-full border border-[#cbd5e1] rounded-[12px] px-3 py-2 text-[13px] outline-none" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[12px] font-semibold mb-1">Buyback Amount (Rs.) <span class="text-[#dc2626]">*</span></label>
+              <input name="buybackAmount" type="number" min="0" required value="${s.bought || s.soldFor}" class="w-full border border-[#cbd5e1] rounded-[12px] px-3 py-2.5 text-[14px] font-bold outline-none" />
+            </div>
+            <div>
+              <label class="block text-[12px] font-semibold mb-1">New Expected Price</label>
+              <input name="newExpected" type="number" min="0" value="${s.soldFor || ((Number(s.bought) || 0) + 2000)}" placeholder="Optional" class="w-full border border-[#cbd5e1] rounded-[12px] px-3 py-2.5 text-[14px] outline-none" />
+            </div>
+          </div>
+          <div class="text-[11.5px] text-[#64748b] bg-[#f4f8fb] rounded-[10px] p-2.5">Original sale stays <strong>closed</strong> in Sales &amp; Profit. This phone will be added as a new available stock entry.</div>
+          <div class="flex gap-2.5 pt-1">
+            <button type="button" onclick="closeModal()" class="flex-1 py-3 rounded-[12px] border border-[#cbd5e1] font-semibold text-[13.5px]">Cancel</button>
+            <button type="submit" class="flex-1 bg-[#f59e0b] text-white font-semibold py-3 rounded-[12px] mart-shadow-amber">Confirm Buyback</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function submitReturnPhone(e, id) {
+      e.preventDefault();
+      const s = state.sales.find(x => x.id === id);
+      if (!s) return;
+      const fd = new FormData(e.target);
+      const customerName = (fd.get('customerName') || '').trim();
+      const customerPhone = (fd.get('customerPhone') || '').trim();
+      const customerCnic = (fd.get('customerCnic') || '').trim();
+      const buybackAmount = Math.max(0, Number(fd.get('buybackAmount')) || 0);
+      const newExpectedRaw = fd.get('newExpected');
+      const newExpected = (newExpectedRaw !== null && newExpectedRaw !== '') ? Number(newExpectedRaw) : (buybackAmount + 2000);
+      const todayIso = new Date().toISOString().slice(0, 10);
+
+      // Keep original sale closed and intact
+      s.boughtBack = true;
+
+      // Deduct buyback amount from cash and log withdraw
+      state.cash = Math.max(0, Number(state.cash || 0) - buybackAmount);
+      state.cashLogs.unshift({
+        id: 'c_ret_' + Date.now(),
+        type: 'withdraw',
+        amount: buybackAmount,
+        note: `Phone Buyback: ${s.model} from ${customerName}`,
+        date: todayIso,
+      });
+
+      const origProd = (state.products || []).find(p => (s.productId && p.id === s.productId) || p.model === s.model) || {};
+      state.products.unshift({
+        id: 'p_bb_' + Date.now(),
+        model: s.model,
+        brand: origProd.brand || 'Returned',
+        imei: origProd.imei || '',
+        imei2: origProd.imei2 || '',
+        ram: origProd.ram || '',
+        storage: origProd.storage || '',
+        pta: origProd.pta !== undefined ? origProd.pta : true,
+        status: 'available',
+        purchase: buybackAmount,
+        expected: newExpected,
+        sellerName: customerName,
+        sellerPhone: customerPhone,
+        sellerCnic: customerCnic,
+        boughtBackFromSaleId: s.id,
+        returnedAt: todayIso,
+        month: state.activeMonth,
+      });
+
+      const mObj = state.monthlyClosings.find(m => m.month === state.activeMonth);
+      if (mObj) {
+        mObj.bought = (Number(mObj.bought) || 0) + 1;
+        mObj.invested = (Number(mObj.invested) || 0) + buybackAmount;
+      }
+
+      state.totalDbProducts = (Number(state.totalDbProducts) || 0) + 1;
+      state.invested = (Number(state.invested) || 0) + buybackAmount;
+      saveState();
+      closeModal();
+      updateBadges();
+      navigate('sales');
+      showToast(`Sale kept closed • ${s.model} added to stock at ${fmtRs(buybackAmount)}`);
+    }
+
+    function deleteSoldSale(id) {
+      const s = state.sales.find(x => x.id === id);
+      if (!s) return;
+      openModal('Delete Sold Phone', `
+        <div class="space-y-3.5 text-[13.5px]">
+          <div class="bg-[#f4f8fb] rounded-[14px] p-3.5 space-y-1">
+            <div class="font-bold text-[#0f172a] text-[15px]">${esc(s.model)}</div>
+            <div class="text-[#64748b]">Buyer: <strong>${esc(s.buyer)}</strong></div>
+            <div class="text-[#64748b]">Sold For: <strong>${fmtRs(s.soldFor)}</strong> &bull; Profit: <strong class="text-[#059669]">+${fmtRs(s.profit)}</strong></div>
+          </div>
+          <div class="text-[12.5px] text-[#64748b]">This will permanently remove the sold phone from both <strong>Sales &amp; Profit</strong> and <strong>Products</strong>.</div>
+          <div class="flex gap-2.5">
+            <button type="button" onclick="closeModal()" class="flex-1 py-2.5 rounded-[12px] border border-[#cbd5e1] font-semibold">Cancel</button>
+            <button type="button" onclick="confirmDeleteSoldSale('${esc(id)}')" class="flex-1 py-2.5 rounded-[12px] bg-[#dc2626] text-white font-semibold">Delete Permanently</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function confirmDeleteSoldSale(id) {
+      const s = state.sales.find(x => x.id === id);
+      if (!s) return;
+      state.sales = state.sales.filter(x => x.id !== id);
+      state.products = state.products.filter(p => !(p.status === 'sold' && (p.id === s.productId || p.model === s.model)));
+      state.revenue = Math.max(0, Number(state.revenue || 0) - Number(s.soldFor || 0));
+      state.grossProfit = Number(state.grossProfit || 0) - Number(s.profit || 0);
+      const mObj = state.monthlyClosings.find(m => m.month === (s.month || state.activeMonth));
+      if (mObj) {
+        mObj.sold = Math.max(0, mObj.sold - 1);
+        mObj.revenue = Math.max(0, mObj.revenue - Number(s.soldFor || 0));
+        mObj.salesProfit -= Number(s.profit || 0);
+      }
+      saveState();
+      closeModal();
+      updateBadges();
+      navigate(currentScreen);
+      showToast(`Deleted ${s.model} permanently`);
+    }
+
+    // COLLECT PENDING
+    function openCollectModal(id) {
+      const d = state.pending.find(x => x.id === id);
+      if (!d) return;
+      const cust = d.customerName || d.customer || 'Customer';
+      const agreed = Number(d.totalAgreed ?? d.agreed ?? 0);
+      const paid = Number(d.paidSoFar ?? d.paid ?? 0);
+      const rem = Math.max(0, agreed - paid);
+      openModal(`Collect from ${cust}`, `
+        <form onsubmit="submitCollect(event, '${esc(id)}')" class="space-y-3">
+          <div class="text-[13px] text-[#64748b]">Remaining Dues: <strong class="text-[#d97706]">${fmtRs(rem)}</strong></div>
+          <input name="amount" type="number" max="${rem}" min="1" required value="${rem}" placeholder="Enter amount to collect" class="w-full border border-[#cbd5e1] rounded-[12px] px-3 py-2.5 text-[14px] outline-none" />
+          <button type="submit" class="w-full bg-[#0077b6] text-white font-semibold py-3 rounded-[12px] mart-shadow-btn">Collect Payment</button>
+        </form>
+      `);
+    }
+
+    function submitCollect(e, id) {
+      e.preventDefault();
+      const d = state.pending.find(x => x.id === id);
+      if (!d) return;
+      const cust = d.customerName || d.customer || 'Customer';
+      const agreed = Number(d.totalAgreed ?? d.agreed ?? 0);
+      const prevPaid = Number(d.paidSoFar ?? d.paid ?? 0);
+      const maxRem = Math.max(0, agreed - prevPaid);
+      const amt = Math.min(maxRem, Math.max(0, Number(new FormData(e.target).get('amount')) || 0));
+      if (amt <= 0) { showToast('Enter a valid amount'); return; }
+
+      const newPaid = prevPaid + amt;
+      const newRem = Math.max(0, agreed - newPaid);
+      const todayStr = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+      const todayIso = new Date().toISOString().slice(0, 10);
+
+      d.paid = newPaid;
+      d.paidSoFar = newPaid;
+      d.remaining = newRem;
+      if (!Array.isArray(d.history)) d.history = [];
+      d.history.unshift({ amount: amt, date: todayStr });
+
+      state.cash = Number(state.cash || 0) + amt;
+      state.cashLogs.unshift({
+        id: 'c_col_' + Date.now(),
+        type: 'deposit',
+        amount: amt,
+        note: `Installment Collected: ${d.model} - ${cust}`,
+        date: todayIso,
+      });
+
+      if (newRem <= 0) {
+        d.status = 'Cleared';
+        const prod = state.products.find(p => (d.productId && p.id === d.productId) || (p.status === 'pending' && p.model === d.model));
+        const boughtPrice = Number(d.purchasePrice ?? (prod ? prod.purchase : 0));
+        const profit = agreed - boughtPrice;
+        if (prod) prod.status = 'sold';
+        state.revenue = Number(state.revenue || 0) + agreed;
+        state.costOfSold = Number(state.costOfSold || 0) + boughtPrice;
+        state.grossProfit = Number(state.grossProfit || 0) + profit;
+        state.sales.unshift({
+          id: 's_clr_' + Date.now(),
+          productId: prod ? prod.id : undefined,
+          model: d.model,
+          buyer: cust,
+          bought: boughtPrice,
+          soldFor: agreed,
+          profit,
+          date: todayStr,
+          month: state.activeMonth,
+          returned: false,
+        });
+        const mObj = state.monthlyClosings.find(m => m.month === state.activeMonth);
+        if (mObj) {
+          mObj.sold += 1;
+          mObj.revenue += agreed;
+          mObj.salesProfit += profit;
+        }
+      }
+
+      saveState();
+      closeModal();
+      updateBadges();
+      navigate('pending');
+      showToast(newRem <= 0 ? `Cleared & moved ${d.model} to Sold!` : `Collected ${fmtRs(amt)}`);
+    }
+
+    function openHistoryModal(id) {
+      const d = state.pending.find(x => x.id === id);
+      if (!d) return;
+      const cust = d.customerName || d.customer || 'Customer';
+      openModal(`${cust} — Payment History`, `
+        <div class="space-y-2">
+          ${(d.history && d.history.length > 0)
+            ? d.history.map(h => `<div class="flex justify-between p-3 rounded-[12px] bg-[#f4f8fb] text-[13.5px]"><span class="text-[#64748b]">${esc(h.date)}${h.note ? ' &bull; ' + esc(h.note) : ''}</span><span class="font-bold text-[#059669]">+${fmtRs(h.amount)}</span></div>`).join('')
+            : '<div class="text-center text-[13px] text-[#64748b] py-4">No payments recorded yet.</div>'}
+        </div>
+      `);
+    }
+
+    function deletePending(id) {
+      state.pending = state.pending.filter(x => x.id !== id);
+      saveState();
+      navigate('pending');
+      showToast('Record removed');
+    }
+
+    // EXPENSES
+    function openAddExpenseModal() {
+      openModal('Add Shop Expense', `
+        <form onsubmit="submitExpense(event)" class="space-y-3">
+          <input name="title" required placeholder="Expense title (e.g. Electricity Bill)" class="w-full border border-[#cbd5e1] rounded-[12px] px-3 py-2.5 text-[14px] outline-none" />
+          <input name="category" value="Utilities" class="w-full border border-[#cbd5e1] rounded-[12px] px-3 py-2.5 text-[14px] outline-none" />
+          <input name="amount" type="number" min="1" required placeholder="Amount (Rs.)" class="w-full border border-[#cbd5e1] rounded-[12px] px-3 py-2.5 text-[14px] outline-none" />
+          <button type="submit" class="w-full bg-[#dc2626] text-white font-semibold py-3 rounded-[12px]">Record Expense</button>
+        </form>
+      `);
+    }
+
+    function submitExpense(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const amt = Number(fd.get('amount')) || 0;
+      const title = (fd.get('title') || '').trim();
+      const todayStr = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+      const todayIso = new Date().toISOString().slice(0, 10);
+      state.expenses.unshift({ id: 'e_' + Date.now(), title, category: (fd.get('category') || 'General').trim(), amount: amt, date: todayStr, month: state.activeMonth });
+      state.cash = Math.max(0, Number(state.cash || 0) - amt);
+      state.cashLogs.unshift({
+        id: 'c_exp_' + Date.now(),
+        type: 'withdraw',
+        amount: amt,
+        note: `Expense: ${title}`,
+        date: todayIso,
+      });
+      const mObj = state.monthlyClosings.find(m => m.month === state.activeMonth);
+      if (mObj) mObj.expenses += amt;
+      saveState();
+      closeModal();
+      navigate('expenses');
+      showToast('Expense recorded & deducted from cash');
+    }
+
+    function deleteExpense(id) {
+      const exp = state.expenses.find(x => x.id === id);
+      if (!exp) return;
+      const amt = Number(exp.amount || 0);
+      openModal('Delete Expense', `
+        <div class="space-y-3.5 text-[13.5px]">
+          <div class="bg-[#f4f8fb] rounded-[14px] p-3.5 space-y-1">
+            <div class="font-bold text-[#0f172a]">${esc(exp.title)}</div>
+            <div class="text-[#64748b]">${esc(exp.category)} &bull; ${esc(exp.date)}</div>
+            <div class="text-[#dc2626] font-extrabold text-[15px]">-${fmtRs(amt)}</div>
+          </div>
+          <div class="bg-[#e6f9f2] border border-[#10b981]/30 rounded-[12px] p-3 text-[#059669] font-semibold">
+            Refunding ${fmtRs(amt)} back to Total Available Cash &amp; updating Dashboard expenses immediately.
+          </div>
+          <div class="flex gap-2.5">
+            <button type="button" onclick="closeModal()" class="flex-1 py-2.5 rounded-[12px] border border-[#cbd5e1] font-semibold">Cancel</button>
+            <button type="button" onclick="confirmDeleteExpense('${esc(id)}')" class="flex-1 py-2.5 rounded-[12px] bg-[#dc2626] text-white font-semibold">Delete &amp; Refund</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function confirmDeleteExpense(id) {
+      const exp = state.expenses.find(x => x.id === id);
+      if (!exp) return;
+      const amt = Number(exp.amount || 0);
+      state.expenses = state.expenses.filter(x => x.id !== id);
+      state.cash = Number(state.cash || 0) + amt;
+      state.cashLogs.unshift({
+        id: 'c_exp_ref_' + Date.now(),
+        type: 'deposit',
+        amount: amt,
+        note: `Expense Deleted Refund: ${exp.title}`,
+        date: new Date().toISOString().slice(0, 10),
+      });
+      const mObj = state.monthlyClosings.find(m => m.month === (exp.month || state.activeMonth));
+      if (mObj) {
+        mObj.expenses = Math.max(0, Number(mObj.expenses || 0) - amt);
+      }
+      saveState();
+      closeModal();
+      updateBadges();
+      navigate(currentScreen);
+      showToast(`Expense deleted & ${fmtRs(amt)} refunded to cash`);
+    }
+
+    // CASH
+    function openSetCashModal() {
+      openModal('Set Exact Cash Balance', `
+        <form onsubmit="submitSetCash(event)" class="space-y-3">
+          <input name="cash" type="number" required value="${state.cash}" class="w-full border border-[#cbd5e1] rounded-[12px] px-3 py-2.5 text-[14px] outline-none" />
+          <button type="submit" class="w-full bg-[#0077b6] text-white font-semibold py-3 rounded-[12px] mart-shadow-btn">Save Balance</button>
+        </form>
+      `);
+    }
+
+    function submitSetCash(e) {
+      e.preventDefault();
+      state.cash = Number(new FormData(e.target).get('cash')) || 0;
+      saveState();
+      closeModal();
+      navigate('cash');
+      showToast('Cash balance updated');
+    }
+
+    function openCashTxModal(type) {
+      openModal(type === 'deposit' ? 'Deposit Cash' : 'Withdraw Cash', `
+        <form onsubmit="submitCashTx(event, '${type}')" class="space-y-3">
+          <input name="amount" type="number" min="1" required placeholder="Amount (Rs.)" class="w-full border border-[#cbd5e1] rounded-[12px] px-3 py-2.5 text-[14px] outline-none" />
+          <input name="note" placeholder="Note (optional)" class="w-full border border-[#cbd5e1] rounded-[12px] px-3 py-2.5 text-[14px] outline-none" />
+          <button type="submit" class="w-full ${type === 'deposit' ? 'bg-[#10b981]' : 'bg-[#f59e0b]'} text-white font-semibold py-3 rounded-[12px]">Confirm ${type === 'deposit' ? 'Deposit' : 'Withdrawal'}</button>
+        </form>
+      `);
+    }
+
+    function submitCashTx(e, type) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const amt = Number(fd.get('amount')) || 0;
+      const note = (fd.get('note') || (type === 'deposit' ? 'Cash Deposit' : 'Cash Withdraw')).trim();
+      const todayIso = new Date().toISOString().slice(0, 10);
+      if (type === 'deposit') state.cash = Number(state.cash || 0) + amt;
+      else state.cash = Math.max(0, Number(state.cash || 0) - amt);
+      state.cashLogs.unshift({ id: 'c_' + Date.now(), type, amount: amt, note, date: todayIso });
+      saveState();
+      closeModal();
+      navigate('cash');
+      showToast(type === 'deposit' ? 'Cash deposited' : 'Cash withdrawn');
+    }
+
+    // QARAZ DIA & LIA
+    function openAddQarazModal(kind) {
+      openModal(kind === 'dia' ? 'Add Qaraz Dia (Receivable)' : 'Add Qaraz Lia (Payable)', `
+        <form onsubmit="submitQaraz(event, '${kind}')" class="space-y-3">
+          <input name="person" required placeholder="Person / Shop Name *" class="w-full border border-[#cbd5e1] rounded-[12px] px-3 py-2.5 text-[13.5px] outline-none" />
+          <input name="phone" placeholder="Phone Number" class="w-full border border-[#cbd5e1] rounded-[12px] px-3 py-2.5 text-[13.5px] outline-none" />
+          <input name="total" type="number" min="1" required placeholder="Amount (Rs.) *" class="w-full border border-[#cbd5e1] rounded-[12px] px-3 py-2.5 text-[13.5px] outline-none" />
+          <input name="note" placeholder="Reason / Note" class="w-full border border-[#cbd5e1] rounded-[12px] px-3 py-2.5 text-[13.5px] outline-none" />
+          <button type="submit" class="w-full bg-[#0077b6] text-white font-semibold py-3 rounded-[12px] mart-shadow-btn">Save Record</button>
+        </form>
+      `);
+    }
+
+    function submitQaraz(e, kind) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const total = Number(fd.get('total')) || 0;
+      if (total <= 0) { showToast('Enter a valid amount'); return; }
+      const person = (fd.get('person') || '').trim();
+      const todayIso = new Date().toISOString().slice(0, 10);
+      const rec = {
+        id: 'q_' + Date.now(),
+        person,
+        phone: (fd.get('phone') || '').trim(),
+        total,
+        paid: 0,
+        date: todayIso,
+        note: (fd.get('note') || '').trim(),
+      };
+      if (kind === 'dia') {
+        state.qarazDia.unshift(rec);
+        state.cash = Math.max(0, Number(state.cash || 0) - total);
+        state.cashLogs.unshift({ id: 'c_qd_out_' + Date.now(), type: 'withdraw', amount: total, note: `Qaraz Dia Given: ${person}`, date: todayIso });
+      } else {
+        state.qarazLia.unshift(rec);
+        state.cash = Number(state.cash || 0) + total;
+        state.cashLogs.unshift({ id: 'c_ql_in_' + Date.now(), type: 'deposit', amount: total, note: `Qaraz Lia Taken: ${person}`, date: todayIso });
+      }
+      saveState();
+      closeModal();
+      navigate(kind === 'dia' ? 'qaraz_dia' : 'qaraz_lia');
+      showToast('Qaraz record saved & cash synced');
+    }
+
+    function openSettleQarazModal(kind, id) {
+      const arr = kind === 'dia' ? state.qarazDia : state.qarazLia;
+      const rec = arr.find(x => x.id === id);
+      if (!rec) return;
+      const rem = Math.max(0, Number(rec.total || 0) - Number(rec.paid || 0));
+      openModal(`${rec.person} — ${kind === 'dia' ? 'Receive Payment' : 'Pay Loan'}`, `
+        <form onsubmit="submitSettleQaraz(event, '${kind}', '${esc(id)}')" class="space-y-3">
+          <div class="text-[13px] text-[#64748b]">Remaining: <strong class="text-[#0f172a]">${fmtRs(rem)}</strong></div>
+          <input name="amount" type="number" max="${rem}" min="1" required value="${rem}" class="w-full border border-[#cbd5e1] rounded-[12px] px-3 py-2.5 text-[14px] outline-none" />
+          <div class="text-[12px] ${kind === 'dia' ? 'text-[#059669]' : 'text-[#d97706]'} font-medium">
+            ${kind === 'dia' ? 'This amount will be added to Total Available Cash & Deposit History.' : 'This amount will be deducted from Total Available Cash & Withdraw History.'}
+          </div>
+          <button type="submit" class="w-full ${kind === 'dia' ? 'bg-[#10b981] mart-shadow-green' : 'bg-[#0077b6] mart-shadow-btn'} text-white font-semibold py-3 rounded-[12px]">
+            ${kind === 'dia' ? 'Confirm Received Payment' : 'Confirm Loan Payment'}
+          </button>
+        </form>
+      `);
+    }
+
+    function submitSettleQaraz(e, kind, id) {
+      e.preventDefault();
+      const arr = kind === 'dia' ? state.qarazDia : state.qarazLia;
+      const rec = arr.find(x => x.id === id);
+      if (!rec) return;
+      const rem = Math.max(0, Number(rec.total || 0) - Number(rec.paid || 0));
+      const amt = Math.min(rem, Math.max(0, Number(new FormData(e.target).get('amount')) || 0));
+      if (amt <= 0) { showToast('Enter a valid amount'); return; }
+
+      const todayIso = new Date().toISOString().slice(0, 10);
+      rec.paid = Number(rec.paid || 0) + amt;
+      if (kind === 'dia') {
+        state.cash = Number(state.cash || 0) + amt;
+        state.cashLogs.unshift({ id: 'c_qd_in_' + Date.now(), type: 'deposit', amount: amt, note: `Qaraz Dia Received: ${rec.person}`, date: todayIso });
+      } else {
+        state.cash = Math.max(0, Number(state.cash || 0) - amt);
+        state.cashLogs.unshift({ id: 'c_ql_out_' + Date.now(), type: 'withdraw', amount: amt, note: `Qaraz Lia Paid: ${rec.person}`, date: todayIso });
+      }
+      saveState();
+      closeModal();
+      navigate(kind === 'dia' ? 'qaraz_dia' : 'qaraz_lia');
+      showToast(kind === 'dia' ? `Received ${fmtRs(amt)} & added to cash` : `Paid ${fmtRs(amt)} & deducted from cash`);
+    }
+
+    function deleteQaraz(kind, id) {
+      const arr = kind === 'dia' ? state.qarazDia : state.qarazLia;
+      const rec = arr.find(x => x.id === id);
+      if (!rec) return;
+      const rem = Math.max(0, Number(rec.total || 0) - Number(rec.paid || 0));
+      openModal(`Delete ${kind === 'dia' ? 'Qaraz Dia' : 'Qaraz Lia'}`, `
+        <div class="space-y-3 text-[13.5px]">
+          <div class="bg-[#f4f8fb] rounded-[14px] p-3.5 space-y-1">
+            <div class="font-bold text-[#0f172a]">${esc(rec.person)}</div>
+            <div class="text-[#64748b]">Total: <strong>${fmtRs(rec.total)}</strong> &bull; Paid: <strong>${fmtRs(rec.paid)}</strong></div>
+            <div class="text-[#64748b]">Remaining: <strong class="text-[#d97706]">${fmtRs(rem)}</strong></div>
+          </div>
+          ${rem > 0 ? `
+            <div class="rounded-[12px] p-3 text-[12.5px] font-semibold ${kind === 'dia' ? 'bg-[#e6f9f2] text-[#059669]' : 'bg-[#fef3c7] text-[#d97706]'}">
+              ${kind === 'dia' ? `Refunding remaining ${fmtRs(rem)} back to Total Available Cash.` : `Deleting payable record. Cash will be adjusted by -${fmtRs(rem)}.`}
+            </div>
+          ` : ''}
+          <div class="flex gap-2.5 pt-1">
+            <button type="button" onclick="closeModal()" class="flex-1 py-2.5 rounded-[12px] border border-[#cbd5e1] font-semibold">Cancel</button>
+            <button type="button" onclick="confirmDeleteQaraz('${kind}','${esc(id)}')" class="flex-1 py-2.5 rounded-[12px] bg-[#dc2626] text-white font-semibold">Delete Record</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function confirmDeleteQaraz(kind, id) {
+      const arr = kind === 'dia' ? state.qarazDia : state.qarazLia;
+      const rec = arr.find(x => x.id === id);
+      if (!rec) return;
+      const rem = Math.max(0, Number(rec.total || 0) - Number(rec.paid || 0));
+      const todayIso = new Date().toISOString().slice(0, 10);
+      if (kind === 'dia') {
+        if (rem > 0) {
+          state.cash = Number(state.cash || 0) + rem;
+          state.cashLogs.unshift({ id: 'c_qd_del_' + Date.now(), type: 'deposit', amount: rem, note: `Qaraz Dia Refund (Deleted): ${rec.person}`, date: todayIso });
+        }
+        state.qarazDia = state.qarazDia.filter(x => x.id !== id);
+        showToast(rem > 0 ? `Deleted & refunded ${fmtRs(rem)} to cash` : 'Qaraz Dia deleted');
+      } else {
+        if (rem > 0) {
+          state.cash = Math.max(0, Number(state.cash || 0) - rem);
+          state.cashLogs.unshift({ id: 'c_ql_del_' + Date.now(), type: 'withdraw', amount: rem, note: `Qaraz Lia Closed (Deleted): ${rec.person}`, date: todayIso });
+        }
+        state.qarazLia = state.qarazLia.filter(x => x.id !== id);
+        showToast('Qaraz Lia deleted & cash adjusted');
+      }
+      saveState();
+      closeModal();
+      navigate(kind === 'dia' ? 'qaraz_dia' : 'qaraz_lia');
+    }
+
+    // MONTHLY CLOSING
+    function openMonthlyClosingModal() {
+      const cur = state.monthlyClosings.find(m => m.month === state.activeMonth) || state.monthlyClosings[0];
+      openModal('Monthly Closing', `
+        <div class="space-y-3 text-[13px]">
+          <div class="bg-[#f4f8fb] p-3.5 rounded-[12px] space-y-1.5">
+            <div class="flex justify-between"><span>Active Month</span><strong>${esc(cur.label)}</strong></div>
+            <div class="flex justify-between"><span>Sales Profit</span><strong class="text-[#059669]">+${fmtRs(cur.salesProfit)}</strong></div>
+            <div class="flex justify-between"><span>Expenses</span><strong class="text-[#dc2626]">-${fmtRs(cur.expenses)}</strong></div>
+            <div class="flex justify-between"><span>Net Closing</span><strong>+${fmtRs(Number(cur.salesProfit || 0) - Number(cur.expenses || 0))}</strong></div>
+          </div>
+          <button type="button" onclick="executeMonthlyClosing()" class="w-full bg-[#0077b6] text-white font-semibold py-3 rounded-[12px] mart-shadow-btn">Close ${esc(cur.label)} &amp; Open Next Month</button>
+        </div>
+      `);
+    }
+
+    function executeMonthlyClosing() {
+      const cur = state.monthlyClosings.find(m => m.month === state.activeMonth);
+      if (cur) cur.closed = true;
+      if (!state.closedMonths.includes(state.activeMonth)) state.closedMonths.push(state.activeMonth);
+
+      const parts = state.activeMonth.split('-').map(Number);
+      let y = parts[0];
+      let m = parts[1] + 1;
+      if (m > 12) { m = 1; y += 1; }
+      const nextMonth = y + '-' + String(m).padStart(2, '0');
+
+      if (!state.monthlyClosings.some(mc => mc.month === nextMonth)) {
+        state.monthlyClosings.unshift({ month: nextMonth, label: formatMonthLabel(nextMonth), bought: 0, invested: 0, sold: 0, revenue: 0, salesProfit: 0, expenses: 0, closed: false });
+      }
+      state.activeMonth = nextMonth;
+      state.selectedMonth = nextMonth;
+      saveState();
+      closeModal();
+      navigate('monthly');
+      showToast(`Closed previous month & opened ${formatMonthLabel(nextMonth)}`);
+    }
+
+    function openStatementModal(month) {
+      const c = state.monthlyClosings.find(m => m.month === month) || state.monthlyClosings[0];
+      const net = Number(c.salesProfit || 0) - Number(c.expenses || 0);
+      openModal(`${c.label} Statement`, `
+        <div class="space-y-3.5">
+          <div class="bg-[#e6f9f2] rounded-[16px] p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-bold text-[15px] text-[#0f172a]">${esc(c.label)}</span>
+              <span class="font-extrabold text-[14px] text-[#059669]">Net: +${fmtRs(net)}</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div><div class="text-[10.5px] text-[#64748b]">INVEST</div><div class="text-[13px] font-extrabold text-[#7c3aed]">${fmtRs(c.invested)}</div></div>
+              <div><div class="text-[10.5px] text-[#64748b]">REVENUE</div><div class="text-[13px] font-extrabold text-[#0077b6]">${fmtRs(c.revenue)}</div></div>
+              <div><div class="text-[10.5px] text-[#64748b]">EXPENSES</div><div class="text-[13px] font-extrabold text-[#dc2626]">-${fmtRs(c.expenses)}</div></div>
+            </div>
+          </div>
+          <div class="divide-y divide-[#f1f5f9] max-h-[260px] overflow-y-auto">
+            ${(state.sales || []).slice(0, 6).map(s => `
+              <div class="py-2.5 flex items-center justify-between">
+                <div><div class="text-[14px] font-bold text-[#0f172a]">${esc(s.model)}</div><div class="text-[11.5px] text-[#64748b]">Buyer: ${esc(s.buyer)} &bull; ${esc(s.date)}</div></div>
+                <div class="text-right"><div class="text-[13.5px] font-extrabold text-[#0077b6]">${fmtRs(s.soldFor)}</div><div class="text-[11.5px] font-bold text-[#059669]">+${fmtRs(s.profit)}</div></div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="flex justify-end pt-1"><button type="button" onclick="closeModal()" class="px-5 py-2.5 rounded-[12px] bg-[#f1f5f9] font-semibold text-[13.5px]">Close</button></div>
+        </div>
+      `);
+    }
+
+    // BACKUP & CREDENTIALS
+    function computeChecksum(str) {
+      let hash = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        hash ^= str.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+      return (hash >>> 0).toString(16).padStart(8, '0');
+    }
+
+    function downloadBackupJSON() {
+      const dateStamp = new Date().toISOString().slice(0, 10);
+      const payloadStr = JSON.stringify(state);
+      const bundle = {
+        app: 'Khalil Mobile Mart',
+        format: 'kmm-whatsapp-drive-backup',
+        version: '4.5',
+        createdAt: new Date().toISOString(),
+        checksum: computeChecksum(payloadStr),
+        data: state,
+      };
+      const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `KhalilMobileMart_Backup_${dateStamp}.kmmbak.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      state.lastAutoBackup = new Date().toLocaleString('en-PK', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+      saveState();
+      navigate(currentScreen);
+      showToast('Backup file created for Google Drive');
+    }
+
+    function restoreBackupFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          const rawData = (parsed && parsed.format === 'kmm-whatsapp-drive-backup' && parsed.data) ? parsed.data : parsed;
+          if (parsed && parsed.checksum && parsed.data) {
+            const actual = computeChecksum(JSON.stringify(parsed.data));
+            if (actual !== parsed.checksum) {
+              showToast('Backup checksum mismatch (file corrupted)');
+              return;
+            }
+          }
+          state = {
+            ...DEFAULT_STATE,
+            ...rawData,
+            auth: { ...DEFAULT_STATE.auth, ...((rawData && rawData.auth) || {}) },
+          };
+          document.getElementById('loginUsername').value = state.auth.username || 'admin';
+          document.getElementById('loginPassword').value = '';
+          saveState();
+          syncBiometricUI();
+          navigate('dashboard');
+          showToast('All data restored from backup');
+        } catch (err) {
+          showToast('Invalid backup file');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetDemoData() {
+      localStorage.removeItem(STORAGE_KEY);
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      document.getElementById('loginUsername').value = state.auth.username;
+      document.getElementById('loginPassword').value = '';
+      saveState();
+      syncBiometricUI();
+      navigate('dashboard');
+      showToast('Reset to demo data');
+    }
+
+    function submitChangeCredentials(e) {
+      e.preventDefault();
+      const cur = document.getElementById('cpCurrent').value;
+      const newUser = document.getElementById('cpUser').value.trim();
+      const nw = document.getElementById('cpNew').value;
+      const cf = document.getElementById('cpConfirm').value;
+      const expectedPass = (state.auth && state.auth.password) || 'tecnoadmin123';
+      if (!newUser) { showToast('Username cannot be empty'); return; }
+      if (cur !== expectedPass) { showToast('Current password incorrect'); return; }
+      if (nw !== cf) { showToast('Passwords do not match'); return; }
+      state.auth.username = newUser;
+      state.auth.password = nw;
+      document.getElementById('loginUsername').value = newUser;
+      document.getElementById('loginPassword').value = '';
+      saveState();
+      navigate('backup');
+      showToast('Username & password updated');
+    }
+
+    // INIT
+    document.getElementById('loginUsername').value = (state.auth && state.auth.username) || 'admin';
+    document.getElementById('loginPassword').value = '';
+    syncBiometricUI();
+  </script>
+</body>
+</html>
